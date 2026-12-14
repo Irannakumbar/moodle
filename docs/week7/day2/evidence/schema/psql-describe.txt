@@ -1,0 +1,254 @@
+      plugin       |       name       |       value       
+-------------------+------------------+-------------------
+ tool_log          | enabled_stores   | logstore_standard
+ logstore_database | version          | 2026042000
+ logstore_standard | version          | 2026042000
+ logstore_database | dbdriver         | 
+ logstore_database | dbhost           | 
+ logstore_database | dbuser           | 
+ logstore_database | dbpass           | 
+ logstore_database | dbname           | 
+ logstore_database | dbtable          | 
+ logstore_database | dbpersist        | 0
+ logstore_database | dbsocket         | 
+ logstore_database | dbport           | 
+ logstore_database | dbschema         | 
+ logstore_database | dbcollation      | 
+ logstore_database | dbhandlesoptions | 0
+ logstore_database | buffersize       | 50
+ logstore_database | jsonformat       | 1
+ logstore_database | logguests        | 0
+ logstore_database | includelevels    | 1,2,0
+ logstore_database | includeactions   | c,r,u,d
+ logstore_standard | logguests        | 1
+ logstore_standard | jsonformat       | 1
+ logstore_standard | loglifetime      | 0
+ logstore_standard | buffersize       | 50
+(24 rows)
+
+                                             Table "public.mdl_course"
+          Column          |          Type           | Collation | Nullable |                Default                 
+--------------------------+-------------------------+-----------+----------+----------------------------------------
+ id                       | bigint                  |           | not null | nextval('mdl_course_id_seq'::regclass)
+ category                 | bigint                  |           | not null | 0
+ sortorder                | bigint                  |           | not null | 0
+ fullname                 | character varying(1333) |           | not null | ''::character varying
+ shortname                | character varying(255)  |           | not null | ''::character varying
+ idnumber                 | character varying(100)  |           | not null | ''::character varying
+ summary                  | text                    |           |          | 
+ summaryformat            | smallint                |           | not null | 0
+ format                   | character varying(21)   |           | not null | 'topics'::character varying
+ showgrades               | smallint                |           | not null | 1
+ newsitems                | integer                 |           | not null | 1
+ startdate                | bigint                  |           | not null | 0
+ enddate                  | bigint                  |           | not null | 0
+ relativedatesmode        | smallint                |           | not null | 0
+ marker                   | bigint                  |           | not null | 0
+ maxbytes                 | bigint                  |           | not null | 0
+ legacyfiles              | smallint                |           | not null | 0
+ showreports              | smallint                |           | not null | 0
+ visible                  | smallint                |           | not null | 1
+ visibleold               | smallint                |           | not null | 1
+ downloadcontent          | smallint                |           |          | 
+ groupmode                | smallint                |           | not null | 0
+ groupmodeforce           | smallint                |           | not null | 0
+ defaultgroupingid        | bigint                  |           | not null | 0
+ lang                     | character varying(30)   |           | not null | ''::character varying
+ calendartype             | character varying(30)   |           | not null | ''::character varying
+ theme                    | character varying(50)   |           | not null | ''::character varying
+ timecreated              | bigint                  |           | not null | 0
+ timemodified             | bigint                  |           | not null | 0
+ requested                | smallint                |           | not null | 0
+ enablecompletion         | smallint                |           | not null | 0
+ completionnotify         | smallint                |           | not null | 0
+ cacherev                 | bigint                  |           | not null | 0
+ originalcourseid         | bigint                  |           |          | 
+ showactivitydates        | smallint                |           | not null | 1
+ showcompletionconditions | smallint                |           |          | 
+ pdfexportfont            | character varying(50)   |           |          | 
+ enableaitools            | smallint                |           |          | 
+Indexes:
+    "mdl_cour_id_pk" PRIMARY KEY, btree (id)
+    "mdl_cour_cat_ix" btree (category)
+    "mdl_cour_idn_ix" btree (idnumber)
+    "mdl_cour_ori_ix" btree (originalcourseid)
+    "mdl_cour_sho_ix" btree (shortname)
+    "mdl_cour_sor_ix" btree (sortorder)
+
+                                         Table "public.mdl_user"
+      Column       |          Type          | Collation | Nullable |               Default                
+-------------------+------------------------+-----------+----------+--------------------------------------
+ id                | bigint                 |           | not null | nextval('mdl_user_id_seq'::regclass)
+ auth              | character varying(20)  |           | not null | 'manual'::character varying
+ confirmed         | smallint               |           | not null | 0
+ policyagreed      | smallint               |           | not null | 0
+ deleted           | smallint               |           | not null | 0
+ suspended         | smallint               |           | not null | 0
+ mnethostid        | bigint                 |           | not null | 0
+ username          | character varying(100) |           | not null | ''::character varying
+ password          | character varying(255) |           | not null | ''::character varying
+ idnumber          | character varying(255) |           | not null | ''::character varying
+ firstname         | character varying(100) |           | not null | ''::character varying
+ lastname          | character varying(100) |           | not null | ''::character varying
+ email             | character varying(100) |           | not null | ''::character varying
+ emailstop         | smallint               |           | not null | 0
+ phone1            | character varying(20)  |           | not null | ''::character varying
+ phone2            | character varying(20)  |           | not null | ''::character varying
+ institution       | character varying(255) |           | not null | ''::character varying
+ department        | character varying(255) |           | not null | ''::character varying
+ address           | character varying(255) |           | not null | ''::character varying
+ city              | character varying(120) |           | not null | ''::character varying
+ country           | character varying(2)   |           | not null | ''::character varying
+ lang              | character varying(30)  |           | not null | 'en'::character varying
+ calendartype      | character varying(30)  |           | not null | 'gregorian'::character varying
+ theme             | character varying(50)  |           | not null | ''::character varying
+ timezone          | character varying(100) |           | not null | '99'::character varying
+ firstaccess       | bigint                 |           | not null | 0
+ lastaccess        | bigint                 |           | not null | 0
+ lastlogin         | bigint                 |           | not null | 0
+ currentlogin      | bigint                 |           | not null | 0
+ lastip            | character varying(45)  |           | not null | ''::character varying
+ secret            | character varying(15)  |           | not null | ''::character varying
+ picture           | bigint                 |           | not null | 0
+ description       | text                   |           |          | 
+ descriptionformat | smallint               |           | not null | 1
+ mailformat        | smallint               |           | not null | 1
+ maildigest        | smallint               |           | not null | 0
+ maildisplay       | smallint               |           | not null | 2
+ autosubscribe     | smallint               |           | not null | 1
+ trackforums       | smallint               |           | not null | 0
+ timecreated       | bigint                 |           | not null | 0
+ timemodified      | bigint                 |           | not null | 0
+ trustbitmask      | bigint                 |           | not null | 0
+ imagealt          | character varying(255) |           |          | 
+ lastnamephonetic  | character varying(255) |           |          | 
+ firstnamephonetic | character varying(255) |           |          | 
+ middlename        | character varying(255) |           |          | 
+ alternatename     | character varying(255) |           |          | 
+Indexes:
+    "mdl_user_id_pk" PRIMARY KEY, btree (id)
+    "mdl_user_alt_ix" btree (alternatename)
+    "mdl_user_aut_ix" btree (auth)
+    "mdl_user_cit_ix" btree (city)
+    "mdl_user_con_ix" btree (confirmed)
+    "mdl_user_cou_ix" btree (country)
+    "mdl_user_del_ix" btree (deleted)
+    "mdl_user_ema_ix" btree (email)
+    "mdl_user_fir2_ix" btree (firstnamephonetic)
+    "mdl_user_fir_ix" btree (firstname)
+    "mdl_user_idn_ix" btree (idnumber)
+    "mdl_user_las2_ix" btree (lastaccess)
+    "mdl_user_las3_ix" btree (lastnamephonetic)
+    "mdl_user_las_ix" btree (lastname)
+    "mdl_user_mid_ix" btree (middlename)
+    "mdl_user_mneuse_uix" UNIQUE, btree (mnethostid, username)
+
+                                         Table "public.mdl_grade_grades"
+      Column       |         Type          | Collation | Nullable |                   Default                    
+-------------------+-----------------------+-----------+----------+----------------------------------------------
+ id                | bigint                |           | not null | nextval('mdl_grade_grades_id_seq'::regclass)
+ itemid            | bigint                |           | not null | 
+ userid            | bigint                |           | not null | 
+ rawgrade          | numeric(10,5)         |           |          | 
+ rawgrademax       | numeric(10,5)         |           | not null | 100
+ rawgrademin       | numeric(10,5)         |           | not null | 0
+ rawscaleid        | bigint                |           |          | 
+ usermodified      | bigint                |           |          | 
+ finalgrade        | numeric(10,5)         |           |          | 
+ hidden            | bigint                |           | not null | 0
+ locked            | bigint                |           | not null | 0
+ locktime          | bigint                |           | not null | 0
+ exported          | bigint                |           | not null | 0
+ overridden        | bigint                |           | not null | 0
+ excluded          | bigint                |           | not null | 0
+ feedback          | text                  |           |          | 
+ feedbackformat    | bigint                |           | not null | 0
+ information       | text                  |           |          | 
+ informationformat | bigint                |           | not null | 0
+ timecreated       | bigint                |           |          | 
+ timemodified      | bigint                |           |          | 
+ aggregationstatus | character varying(10) |           | not null | 'unknown'::character varying
+ aggregationweight | numeric(10,5)         |           |          | 
+ deductedmark      | numeric(10,5)         |           | not null | 0
+Indexes:
+    "mdl_gradgrad_id_pk" PRIMARY KEY, btree (id)
+    "mdl_gradgrad_ite_ix" btree (itemid)
+    "mdl_gradgrad_locloc_ix" btree (locked, locktime)
+    "mdl_gradgrad_raw_ix" btree (rawscaleid)
+    "mdl_gradgrad_use2_ix" btree (usermodified)
+    "mdl_gradgrad_use_ix" btree (userid)
+    "mdl_gradgrad_useite_uix" UNIQUE, btree (userid, itemid)
+
+                               Table "public.mdl_course_completions"
+    Column     |  Type  | Collation | Nullable |                      Default                       
+---------------+--------+-----------+----------+----------------------------------------------------
+ id            | bigint |           | not null | nextval('mdl_course_completions_id_seq'::regclass)
+ userid        | bigint |           | not null | 0
+ course        | bigint |           | not null | 0
+ timeenrolled  | bigint |           | not null | 0
+ timestarted   | bigint |           | not null | 0
+ timecompleted | bigint |           |          | 
+ reaggregate   | bigint |           | not null | 0
+Indexes:
+    "mdl_courcomp_id_pk" PRIMARY KEY, btree (id)
+    "mdl_courcomp_cou_ix" btree (course)
+    "mdl_courcomp_tim_ix" btree (timecompleted)
+    "mdl_courcomp_use_ix" btree (userid)
+    "mdl_courcomp_usecou_uix" UNIQUE, btree (userid, course)
+
+                                    Table "public.mdl_log"
+ Column |          Type          | Collation | Nullable |               Default               
+--------+------------------------+-----------+----------+-------------------------------------
+ id     | bigint                 |           | not null | nextval('mdl_log_id_seq'::regclass)
+ time   | bigint                 |           | not null | 0
+ userid | bigint                 |           | not null | 0
+ ip     | character varying(45)  |           | not null | ''::character varying
+ course | bigint                 |           | not null | 0
+ module | character varying(20)  |           | not null | ''::character varying
+ cmid   | bigint                 |           | not null | 0
+ action | character varying(40)  |           | not null | ''::character varying
+ url    | character varying(100) |           | not null | ''::character varying
+ info   | character varying(255) |           | not null | ''::character varying
+Indexes:
+    "mdl_log_id_pk" PRIMARY KEY, btree (id)
+    "mdl_log_act_ix" btree (action)
+    "mdl_log_cmi_ix" btree (cmid)
+    "mdl_log_coumodact_ix" btree (course, module, action)
+    "mdl_log_tim_ix" btree ("time")
+    "mdl_log_usecou_ix" btree (userid, course)
+
+                                         Table "public.mdl_logstore_standard_log"
+      Column       |          Type          | Collation | Nullable |                        Default                        
+-------------------+------------------------+-----------+----------+-------------------------------------------------------
+ id                | bigint                 |           | not null | nextval('mdl_logstore_standard_log_id_seq'::regclass)
+ eventname         | character varying(255) |           | not null | ''::character varying
+ component         | character varying(100) |           | not null | ''::character varying
+ action            | character varying(100) |           | not null | ''::character varying
+ target            | character varying(100) |           | not null | ''::character varying
+ objecttable       | character varying(50)  |           |          | 
+ objectid          | bigint                 |           |          | 
+ crud              | character varying(1)   |           | not null | ''::character varying
+ edulevel          | smallint               |           | not null | 
+ contextid         | bigint                 |           | not null | 
+ contextlevel      | bigint                 |           | not null | 
+ contextinstanceid | bigint                 |           | not null | 
+ userid            | bigint                 |           | not null | 
+ courseid          | bigint                 |           |          | 
+ relateduserid     | bigint                 |           |          | 
+ anonymous         | smallint               |           | not null | 0
+ other             | text                   |           |          | 
+ timecreated       | bigint                 |           | not null | 
+ origin            | character varying(10)  |           |          | 
+ ip                | character varying(45)  |           |          | 
+ realuserid        | bigint                 |           |          | 
+Indexes:
+    "mdl_logsstanlog_id_pk" PRIMARY KEY, btree (id)
+    "mdl_logsstanlog_con_ix" btree (contextid)
+    "mdl_logsstanlog_cou_ix" btree (courseid)
+    "mdl_logsstanlog_couanotim_ix" btree (courseid, anonymous, timecreated)
+    "mdl_logsstanlog_rea_ix" btree (realuserid)
+    "mdl_logsstanlog_rel_ix" btree (relateduserid)
+    "mdl_logsstanlog_tim_ix" btree (timecreated)
+    "mdl_logsstanlog_use_ix" btree (userid)
+    "mdl_logsstanlog_useconconcr_ix" btree (userid, contextlevel, contextinstanceid, crud, edulevel, timecreated)
+

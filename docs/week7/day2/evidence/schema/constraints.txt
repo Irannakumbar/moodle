@@ -1,0 +1,11 @@
+        table_name         |    constraint_name    | type |    definition    
+---------------------------+-----------------------+------+------------------
+ mdl_course                | mdl_cour_id_pk        | p    | PRIMARY KEY (id)
+ mdl_course_completions    | mdl_courcomp_id_pk    | p    | PRIMARY KEY (id)
+ mdl_grade_grades          | mdl_gradgrad_id_pk    | p    | PRIMARY KEY (id)
+ mdl_grade_items           | mdl_graditem_id_pk    | p    | PRIMARY KEY (id)
+ mdl_log                   | mdl_log_id_pk         | p    | PRIMARY KEY (id)
+ mdl_logstore_standard_log | mdl_logsstanlog_id_pk | p    | PRIMARY KEY (id)
+ mdl_user                  | mdl_user_id_pk        | p    | PRIMARY KEY (id)
+(7 rows)
+
