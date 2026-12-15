@@ -1,0 +1,6 @@
+﻿=== USER: admin (Title: Cynaris Learning Stats) ===
+Learning Overview Site-wide scope Total Courses 1 Enrolled Participants 2 Total Users 3 Completed Courses 0 Recent Activity (Last 7 Days) 1115 events recorded in the last 7 days 1 site logins in the last 7 days capability assigned core &middot; 15/12/26, 20:41 capability assigned core &middot; 15/12/26, 20:41 capability assigned core &middot; 15/12/26, 20:41 capability assigned core &middot; 15/12/26, 20:41 role assigned (CYNARIS-W7D1) core &middot; 14/12/26, 21:57
+
+=== USER: w7d1_student (Title: Cynaris Learning Stats) ===
+Learning Overview Your learning scope Enrolled Courses 0 Enrolled Participants Unavailable Restricted to authorized roles Total Users Unavailable Restricted to authorized roles Completed Courses 0 Recent Activity (Last 7 Days) 0 events recorded in the last 7 days No recent activity recorded in the last 7 days.
+
