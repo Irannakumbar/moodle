@@ -1,0 +1,17 @@
+﻿ id |     name      | cron | lastcron | visible 
+----+---------------+------+----------+---------
+ 41 | cynaris_stats |    0 |        0 |       1
+(1 row)
+
+       plugin        |  name   |   value    
+---------------------+---------+------------
+ block_cynaris_stats | version | 2026121500
+(1 row)
+
+                name                 | captype | contextlevel 
+-------------------------------------+---------+--------------
+ block/cynaris_stats:addinstance     | write   |           80
+ block/cynaris_stats:myaddinstance   | write   |           10
+ block/cynaris_stats:viewglobalstats | read    |           10
+(3 rows)
+
