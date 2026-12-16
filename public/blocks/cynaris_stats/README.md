@@ -109,3 +109,40 @@ When updating `block_cynaris_stats` to a newer version:
 ## 11. Known Limitations
 - Requires `logstore_standard` to be enabled in `tool_log` to display the 7-day Recent Activity section (otherwise displays *"Activity log store is currently unavailable."*).
 - Browser UI screenshots on a live Dashboard require manually adding the block in Edit mode (CLI upgrade, live PHP rendering, and PHPUnit tests are already verified).
+
+---
+
+## 12. Purpose of Important Files
+- `block_cynaris_stats.php`: Main block class extending `block_base`; defines `init()`, `applicable_formats()`, `has_config()`, `instance_allow_multiple()`, and `get_content()`.
+- `classes/stats_helper.php`: Computes permission-scoped statistics using Moodle APIs and parameterized `$DB` queries.
+- `classes/privacy/provider.php`: Privacy subsystem `null_provider` declaring that the block stores no personal data.
+- `version.php`: Declares plugin component (`block_cynaris_stats`), version, Moodle compatibility, maturity, and release.
+- `lang/en/block_cynaris_stats.php`: Holds localized English UI and capability strings loaded via `get_string()`.
+- `db/access.php`: Defines plugin capabilities (`myaddinstance`, `addinstance`, `viewglobalstats`).
+- `templates/stats_dashboard.mustache` & `styles.css`: Responsive, theme-compatible dashboard card layout.
+- `tests/block_cynaris_stats_test.php`: PHPUnit `advanced_testcase` verifying initialization, permissions, completion, and rendering.
+
+---
+
+## 13. Viva Preparation (Simple Answers)
+
+1. **What is a Moodle block plugin?**
+   A Moodle block plugin (`block_*`) is a small, reusable widget placed in Dashboard, Site Home, or course sidebars/drawers to show helpful summaries or quick tools (e.g., *Online Users* or *Cynaris Learning Stats*).
+2. **How does a block plugin differ from an activity module?**
+   A **block plugin** (`block_*`) is a supplementary widget on page regions and does not store grades, whereas an **activity module** (`mod_*`, like *Assignment* or *Quiz*) lives inside a course section with its own `view.php`, Gradebook integration, and activity completion.
+3. **How does Moodle handle course enrolment in its database?**
+   Moodle stores courses in `{course}`, enrolment methods per course in `{enrol}`, user enrolment participation in `{user_enrolments}`, and roles (Student, Teacher) separately in `{role_assignments}` linked to `{context}` (`contextlevel = 50`).
+4. **What is the purpose of `mdl_log`?**
+   `mdl_log` was Moodle's legacy activity log table tracking logins, course views, and actions for auditing and troubleshooting. Modern Moodle versions (including `5.2.6+`) use `{logstore_standard_log}` under the Events 2 logging subsystem (`tool_log`) instead.
+5. **What information is stored in `mdl_user_enrolments`?**
+   It links a `userid` to an enrolment method instance (`enrolid`) and stores participation `status` (active/suspended), `timestart`, `timeend`, and `timemodified`—not the user's role.
+6. **What is the purpose of `version.php`?**
+   It tells Moodle the plugin's Frankenstyle name (`$plugin->component`), version number (`$plugin->version`), minimum Moodle version (`$plugin->requires`), maturity, and release so Moodle knows when to install or upgrade it.
+7. **Why do we use `get_string()`?**
+   `get_string()` loads text from `lang/<lang>/` instead of hardcoding UI labels in PHP, enabling multi-language translation and easy customization via Moodle's language customization tool.
+8. **What is `block_base`?**
+   `block_base` is Moodle's parent class for block plugins (`blocks/moodleblock.class.php`). Extending it gives our block lifecycle methods like `init()`, `get_content()`, `applicable_formats()`, and `has_config()`.
+9. **Why do we use Moodle's `$DB` API?**
+   `$DB` abstracts database differences (PostgreSQL, MySQL, MariaDB, MSSQL), automatically applies the configured table prefix (`{course}` → `mdl_course`), and supports parameterized placeholders (`:param`) to prevent SQL injection.
+10. **How does Moodle manage plugin installation and upgrades?**
+    Moodle compares the version inside `version.php` against `mdl_config_plugins`. When a new plugin is detected or `$plugin->version` increases, running `php admin/cli/upgrade.php` (or visiting *Site administration → Notifications*) installs tables/capabilities and updates the recorded plugin version.

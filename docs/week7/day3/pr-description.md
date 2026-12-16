@@ -1,7 +1,7 @@
 # W7D3 Pull Request Documentation
 
 **PR Title:**
-`feat: Implement Moodle block_cynaris_stats plugin`
+`W7D3: Build Cynaris Statistics Moodle Block Plugin`
 
 **Target Base ← Compare:**
 `MOODLE_502_STABLE` ← `feat/w7d3-3m-iranna`

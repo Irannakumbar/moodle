@@ -39,14 +39,17 @@ $string['scope_personal'] = 'Your learning scope';
 $string['totalcourses'] = 'Total Courses';
 $string['mycourses'] = 'Enrolled Courses';
 $string['enrolledparticipants'] = 'Enrolled Participants';
+$string['registeredusers'] = 'Registered Users';
 $string['totalusers'] = 'Total Users';
 $string['completedcourses'] = 'Completed Courses';
+$string['coursecompletion'] = 'Course Completion';
 $string['coursecompletions'] = 'Course Completions';
 
 $string['recentactivity'] = 'Recent Activity (Last 7 Days)';
 $string['recentactivitycount'] = '{$a} events recorded in the last 7 days';
 $string['recentlogins'] = '{$a} site logins in the last 7 days';
 $string['norecentactivity'] = 'No recent activity recorded in the last 7 days.';
+$string['nostatistics'] = 'No statistics available for the current context.';
 $string['activitylogunavailable'] = 'Activity log store is currently unavailable.';
 
 $string['unavailable'] = 'Unavailable';
