@@ -58,4 +58,32 @@ $string['completiondisabled'] = 'Completion tracking disabled';
 $string['nopermission'] = 'You do not have permission to view these statistics.';
 $string['loginrequired'] = 'Sign in to view your learning statistics.';
 
+$string['progressdashboard'] = 'Student Progress Dashboard';
+$string['viewprogressdashboard'] = 'Open Progress Dashboard';
+$string['studentname'] = 'Student';
+$string['enrolledcourses'] = 'Enrolled Courses';
+$string['gradedactivities'] = 'Graded Activities';
+$string['averagegrade'] = 'Average Grade';
+$string['highestgrade'] = 'Highest Grade';
+$string['lowestgrade'] = 'Lowest Grade';
+$string['completionprogress'] = 'Completion Progress';
+
+$string['chart_course_performance'] = 'Performance by Course';
+$string['chart_grade_distribution'] = 'Grade Distribution';
+$string['chart_progress_over_time'] = 'Progress Over Time';
+$string['chart_assignment_performance'] = 'Assignment Performance';
+
+$string['dist_excellent'] = 'Excellent (85%+)';
+$string['dist_good'] = 'Good (70-84%)';
+$string['dist_average'] = 'Average (50-69%)';
+$string['dist_needs_improvement'] = 'Needs Improvement (<50%)';
+
+$string['avggrade_axis'] = 'Average Grade (%)';
+$string['percentage_axis'] = 'Score (%)';
+$string['nogradesyet'] = 'No graded activities available yet.';
+$string['noassignmentsyet'] = 'No graded assignments available yet.';
+$string['nohistoryyet'] = 'No dated grade history available yet.';
+$string['backtocourse'] = 'Back to course';
+$string['backtodashboard'] = 'Back to Dashboard';
+
 $string['privacy:metadata'] = 'The Cynaris Learning Stats block only displays aggregated Moodle data and does not store any personal user data.';
