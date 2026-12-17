@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'block_cynaris_stats';
-$plugin->version   = 2026121600;
+$plugin->version   = 2026121700;
 $plugin->requires  = 2026041000; // Requires Moodle 5.2+.
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '1.1.0';
+$plugin->release   = '1.2.0';

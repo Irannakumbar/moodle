@@ -85,5 +85,13 @@ $string['noassignmentsyet'] = 'No graded assignments available yet.';
 $string['nohistoryyet'] = 'No dated grade history available yet.';
 $string['backtocourse'] = 'Back to course';
 $string['backtodashboard'] = 'Back to Dashboard';
+$string['loadingchart'] = 'Loading chart visualisation...';
+$string['assessmentsheading'] = 'Recent Assessments & Quiz Results';
+$string['assessment_col_activity'] = 'Assessment';
+$string['assessment_col_course'] = 'Course';
+$string['assessment_col_type'] = 'Type';
+$string['assessment_col_score'] = 'Score';
+$string['assessment_col_date'] = 'Graded';
+$string['noassessments'] = 'No graded quiz or assignment results recorded yet.';
 
 $string['privacy:metadata'] = 'The Cynaris Learning Stats block only displays aggregated Moodle data and does not store any personal user data.';

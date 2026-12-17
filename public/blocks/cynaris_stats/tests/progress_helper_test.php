@@ -63,6 +63,8 @@ final class progress_helper_test extends \advanced_testcase {
         $this->assertFalse($data['hasdistdata']);
         $this->assertFalse($data['hastimedata']);
         $this->assertFalse($data['hasassigndata']);
+        $this->assertFalse($data['hasassessments']);
+        $this->assertEmpty($data['assessments']);
         $this->assertJson($data['chartjson']);
     }
 
@@ -183,5 +185,13 @@ final class progress_helper_test extends \advanced_testcase {
         // Assignment performance: 3 assign activities only (Assign 1, Assign 2, Assign 3), excludes Quiz 1 & Bob Secret.
         $this->assertEquals(['Assign 1', 'Assign 2', 'Assign 3'], $payload['assignmentPerformance']['labels']);
         $this->assertEquals([90, 60, 40], $payload['assignmentPerformance']['values']);
+
+        // Recent assessments list includes Quiz 1 alongside Assignments, excluding Bob Secret and hidden grades.
+        $this->assertTrue($data['hasassessments']);
+        $this->assertCount(4, $data['assessments']);
+        $assessmentnames = array_column($data['assessments'], 'activity');
+        $this->assertContains('Quiz 1', $assessmentnames);
+        $this->assertNotContains('Bob Secret', $assessmentnames);
+        $this->assertNotContains('Hidden Assign', $assessmentnames);
     }
 }

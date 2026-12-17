@@ -13,7 +13,7 @@
                 <h2 class="cynaris-progress-title">{{title}}</h2>
                 <p class="cynaris-progress-student mb-0">{{studentnamelabel}}: <strong>{{studentname}}</strong></p>
             </div>
-            <a href="{{backurl}}" class="btn btn-outline-secondary btn-sm">{{backlabel}}</a>
+            <a href="{{backurl}}" class="btn cynaris-btn-plum-outline btn-sm">{{backlabel}}</a>
         </div>
 
         <div class="cynaris-kpi-grid" role="list">
@@ -47,14 +47,15 @@
         </div>
 
         {{^hasgrades}}
-            <div class="alert alert-info mt-3 mb-3" role="status">{{nogradesmessage}}</div>
+            <div class="alert cynaris-alert-mauve mt-2 mb-2" role="status">{{nogradesmessage}}</div>
         {{/hasgrades}}
 
         <div class="cynaris-charts-grid">
             <section class="cynaris-chart-card" aria-label="{{chartcourseheading}}">
                 <h3 class="cynaris-chart-card__title">{{chartcourseheading}}</h3>
                 {{#hascoursedata}}
-                    <div class="cynaris-chart-canvas-wrap">
+                    <div class="cynaris-chart-canvas-wrap" aria-busy="true">
+                        <div class="cynaris-chart-loading" role="status" aria-live="polite">{{loadingchart}}</div>
                         <canvas id="cynaris-chart-course-performance" aria-label="{{chartcourseheading}}" role="img"></canvas>
                     </div>
                 {{/hascoursedata}}
@@ -66,7 +67,8 @@
             <section class="cynaris-chart-card" aria-label="{{chartdistheading}}">
                 <h3 class="cynaris-chart-card__title">{{chartdistheading}}</h3>
                 {{#hasdistdata}}
-                    <div class="cynaris-chart-canvas-wrap">
+                    <div class="cynaris-chart-canvas-wrap" aria-busy="true">
+                        <div class="cynaris-chart-loading" role="status" aria-live="polite">{{loadingchart}}</div>
                         <canvas id="cynaris-chart-grade-distribution" aria-label="{{chartdistheading}}" role="img"></canvas>
                     </div>
                 {{/hasdistdata}}
@@ -78,7 +80,8 @@
             <section class="cynaris-chart-card" aria-label="{{charttimeheading}}">
                 <h3 class="cynaris-chart-card__title">{{charttimeheading}}</h3>
                 {{#hastimedata}}
-                    <div class="cynaris-chart-canvas-wrap">
+                    <div class="cynaris-chart-canvas-wrap" aria-busy="true">
+                        <div class="cynaris-chart-loading" role="status" aria-live="polite">{{loadingchart}}</div>
                         <canvas id="cynaris-chart-progress-time" aria-label="{{charttimeheading}}" role="img"></canvas>
                     </div>
                 {{/hastimedata}}
@@ -90,7 +93,8 @@
             <section class="cynaris-chart-card" aria-label="{{chartassignheading}}">
                 <h3 class="cynaris-chart-card__title">{{chartassignheading}}</h3>
                 {{#hasassigndata}}
-                    <div class="cynaris-chart-canvas-wrap">
+                    <div class="cynaris-chart-canvas-wrap" aria-busy="true">
+                        <div class="cynaris-chart-loading" role="status" aria-live="polite">{{loadingchart}}</div>
                         <canvas id="cynaris-chart-assignment-performance" aria-label="{{chartassignheading}}" role="img"></canvas>
                     </div>
                 {{/hasassigndata}}
@@ -100,10 +104,43 @@
             </section>
         </div>
 
+        <section class="cynaris-assessments-section" aria-label="{{assessmentsheading}}">
+            <h3 class="cynaris-chart-card__title">{{assessmentsheading}}</h3>
+            {{#hasassessments}}
+                <div class="table-responsive">
+                    <table class="table table-sm cynaris-assessments-table mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col">{{colactivity}}</th>
+                                <th scope="col">{{colcourse}}</th>
+                                <th scope="col">{{coltype}}</th>
+                                <th scope="col">{{colscore}}</th>
+                                <th scope="col">{{coldate}}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{#assessments}}
+                                <tr>
+                                    <td>{{activity}}</td>
+                                    <td>{{course}}</td>
+                                    <td><span class="badge cynaris-badge-mauve">{{type}}</span></td>
+                                    <td class="fw-bold">{{score}}</td>
+                                    <td>{{date}}</td>
+                                </tr>
+                            {{/assessments}}
+                        </tbody>
+                    </table>
+                </div>
+            {{/hasassessments}}
+            {{^hasassessments}}
+                <div class="cynaris-chart-empty cynaris-chart-empty--compact">{{noassessmentstext}}</div>
+            {{/hasassessments}}
+        </section>
+
         <script type="application/json" data-cynaris-chart-data>{{{chartjson}}}</script>
     {{/authorized}}
 
     {{^authorized}}
-        <div class="alert alert-warning" role="status">{{message}}</div>
+        <div class="alert cynaris-alert-mauve" role="status">{{message}}</div>
     {{/authorized}}
 </div>

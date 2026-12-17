@@ -17,21 +17,24 @@
 .block_cynaris_stats .cynaris-stats-heading {
     font-weight: 600;
     font-size: 0.95rem;
+    color: #4a235a;
 }
 
 .block_cynaris_stats .cynaris-stats-scope {
     font-size: 0.75rem;
-    font-weight: 500;
+    font-weight: 600;
+    background-color: #6c3483;
+    color: #ffffff;
 }
 
 .block_cynaris_stats .cynaris-stats-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
     gap: 0.65rem;
 }
 
 .block_cynaris_stats .cynaris-stat-card {
-    border: 1px solid var(--bs-border-color, #dee2e6);
+    border: 1px solid #e4d3ec;
     border-radius: 0.5rem;
     padding: 0.75rem;
     background-color: var(--bs-body-bg, #ffffff);
@@ -39,7 +42,7 @@
 }
 
 .block_cynaris_stats .cynaris-stat-card--unavailable {
-    background-color: var(--bs-secondary-bg, #f8f9fa);
+    background-color: #f8f2fb;
 }
 
 .block_cynaris_stats .cynaris-stat-card__top {
@@ -52,7 +55,7 @@
 .block_cynaris_stats .cynaris-stat-card__label {
     font-size: 0.8rem;
     font-weight: 600;
-    color: var(--bs-secondary-color, #495057);
+    color: #5b2c6f;
     overflow-wrap: anywhere;
 }
 
@@ -60,25 +63,25 @@
     font-size: 1.35rem;
     font-weight: 700;
     line-height: 1.2;
-    color: var(--bs-body-color, #212529);
+    color: #3d1c4d;
     overflow-wrap: anywhere;
 }
 
 .block_cynaris_stats .cynaris-stat-card--unavailable .cynaris-stat-card__value {
     font-size: 0.95rem;
     font-weight: 600;
-    color: var(--bs-secondary-color, #6c757d);
+    color: #7d5a8f;
 }
 
 .block_cynaris_stats .cynaris-stat-card__hint {
     font-size: 0.72rem;
-    color: var(--bs-secondary-color, #6c757d);
+    color: #7d5a8f;
     margin-top: 0.25rem;
     overflow-wrap: anywhere;
 }
 
 .block_cynaris_stats .cynaris-stats-activity {
-    border-top: 1px solid var(--bs-border-color, #dee2e6);
+    border-top: 1px solid #e4d3ec;
     padding-top: 0.65rem;
 }
 
@@ -86,12 +89,13 @@
     font-size: 0.88rem;
     font-weight: 600;
     margin-bottom: 0.35rem;
+    color: #4a235a;
 }
 
 .block_cynaris_stats .cynaris-stats-activity__summary {
     font-size: 0.8rem;
     margin-bottom: 0.35rem;
-    color: var(--bs-secondary-color, #495057);
+    color: #5b2c6f;
 }
 
 .block_cynaris_stats .cynaris-stats-activity__list {
@@ -108,33 +112,64 @@
     flex-direction: column;
     padding: 0.4rem 0.55rem;
     border-radius: 0.375rem;
-    background-color: var(--bs-secondary-bg, #f8f9fa);
+    background-color: #f8f2fb;
+    border-left: 3px solid #8e44ad;
     font-size: 0.8rem;
     overflow-wrap: anywhere;
 }
 
 .block_cynaris_stats .cynaris-stats-activity__meta {
     font-size: 0.72rem;
-    color: var(--bs-secondary-color, #6c757d);
+    color: #7d5a8f;
 }
 
 .block_cynaris_stats .cynaris-stats-activity__empty {
     font-size: 0.8rem;
-    color: var(--bs-secondary-color, #6c757d);
+    color: #7d5a8f;
     margin-bottom: 0;
 }
 
-/* W7D4 Student Academic Progress Dashboard */
+/* Plum & Mauve CTA buttons */
+.cynaris-btn-plum {
+    background-color: #5b2c6f;
+    border-color: #5b2c6f;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.cynaris-btn-plum:hover,
+.cynaris-btn-plum:focus {
+    background-color: #4a235a;
+    border-color: #4a235a;
+    color: #ffffff;
+}
+
+.cynaris-btn-plum-outline {
+    background-color: #ffffff;
+    border-color: #7d3c98;
+    color: #5b2c6f;
+    font-weight: 600;
+}
+
+.cynaris-btn-plum-outline:hover,
+.cynaris-btn-plum-outline:focus {
+    background-color: #f5eef8;
+    border-color: #5b2c6f;
+    color: #4a235a;
+}
+
+/* W7D4/W7D5 Student Academic Progress Dashboard (Plum & Mauve Design Direction) */
 .cynaris-progress-dashboard {
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
     background-color: #ffffff;
     padding: 1.25rem;
-    border: 1px solid var(--bs-border-color, #dee2e6);
+    border: 1px solid #d7bde2;
     border-radius: 0.75rem;
     max-width: 100%;
     overflow-x: hidden;
+    box-sizing: border-box;
 }
 
 .cynaris-progress-header {
@@ -143,7 +178,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+    border-bottom: 2px solid #ebdef0;
     padding-bottom: 0.85rem;
 }
 
@@ -151,36 +186,44 @@
     font-size: 1.35rem;
     font-weight: 700;
     margin-bottom: 0.2rem;
-    color: #1f2937;
+    color: #4a235a;
 }
 
 .cynaris-progress-student {
     font-size: 0.92rem;
-    color: #4b5563;
+    color: #6c3483;
+}
+
+.cynaris-alert-mauve {
+    background-color: #f5eef8;
+    border: 1px solid #d7bde2;
+    color: #4a235a;
 }
 
 .cynaris-kpi-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
     gap: 0.85rem;
 }
 
 .cynaris-kpi-card {
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background-color: #faf5fc;
+    border: 1px solid #e4d3ec;
+    border-top: 3px solid #7d3c98;
     border-radius: 0.6rem;
     padding: 0.9rem 1rem;
     min-width: 0;
 }
 
 .cynaris-kpi-card--muted {
-    background-color: #f9fafb;
+    background-color: #f8f5fa;
+    border-top-color: #b388eb;
 }
 
 .cynaris-kpi-card__label {
     font-size: 0.8rem;
     font-weight: 600;
-    color: #475569;
+    color: #6c3483;
     margin-bottom: 0.35rem;
     overflow-wrap: anywhere;
 }
@@ -188,30 +231,30 @@
 .cynaris-kpi-card__value {
     font-size: 1.4rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #3d1c4d;
     line-height: 1.25;
 }
 
 .cynaris-kpi-card--muted .cynaris-kpi-card__value {
     font-size: 1rem;
-    color: #64748b;
+    color: #7d5a8f;
 }
 
 .cynaris-kpi-card__hint {
     font-size: 0.75rem;
-    color: #64748b;
+    color: #7d5a8f;
     margin-top: 0.25rem;
 }
 
 .cynaris-charts-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: 1rem;
 }
 
 .cynaris-chart-card {
     background-color: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e4d3ec;
     border-radius: 0.65rem;
     padding: 1rem;
     display: flex;
@@ -223,7 +266,7 @@
 .cynaris-chart-card__title {
     font-size: 1rem;
     font-weight: 600;
-    color: #1e293b;
+    color: #4a235a;
     margin: 0;
 }
 
@@ -231,6 +274,24 @@
     position: relative;
     width: 100%;
     height: 270px;
+}
+
+.cynaris-chart-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #5b2c6f;
+    background-color: #faf5fc;
+    border-radius: 0.45rem;
+    z-index: 1;
+}
+
+.cynaris-chart-loading.is-hidden {
+    display: none;
 }
 
 .cynaris-chart-empty {
@@ -241,8 +302,53 @@
     padding: 1rem;
     text-align: center;
     font-size: 0.9rem;
-    color: #64748b;
-    background-color: #f8fafc;
-    border: 1px dashed #cbd5e1;
+    color: #6c3483;
+    background-color: #faf5fc;
+    border: 1px dashed #c39bd3;
     border-radius: 0.5rem;
+}
+
+.cynaris-chart-empty--compact {
+    min-height: 80px;
+}
+
+.cynaris-assessments-section {
+    background-color: #ffffff;
+    border: 1px solid #e4d3ec;
+    border-radius: 0.65rem;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.cynaris-assessments-table thead th {
+    background-color: #f5eef8;
+    color: #4a235a;
+    border-bottom: 2px solid #d7bde2;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.cynaris-assessments-table td {
+    vertical-align: middle;
+    font-size: 0.86rem;
+    color: #3d1c4d;
+}
+
+.cynaris-badge-mauve {
+    background-color: #ebdef0;
+    color: #4a235a;
+    font-weight: 600;
+}
+
+@media (max-width: 576px) {
+    .cynaris-progress-dashboard {
+        padding: 0.85rem;
+        gap: 1rem;
+    }
+
+    .cynaris-chart-canvas-wrap {
+        height: 230px;
+    }
 }

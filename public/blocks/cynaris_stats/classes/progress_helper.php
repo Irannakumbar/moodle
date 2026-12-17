@@ -153,6 +153,9 @@ class progress_helper {
         // Build Chart 4: Assignment Performance (Bar Chart).
         $assignmentchart = self::build_assignment_performance_chart($activitygrades);
 
+        // Build recent graded assessments breakdown (including mod_quiz and mod_assign).
+        $assessments = self::build_assessment_results_list($activitygrades);
+
         $chartpayload = [
             'coursePerformance' => $coursechart,
             'gradeDistribution' => $distributionchart,
@@ -207,6 +210,16 @@ class progress_helper {
             'emptytimemsg' => get_string('nohistoryyet', 'block_cynaris_stats'),
             'emptyassignmsg' => get_string('noassignmentsyet', 'block_cynaris_stats'),
             'chartjson' => json_encode($chartpayload, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT),
+            'loadingchart' => get_string('loadingchart', 'block_cynaris_stats'),
+            'assessmentsheading' => get_string('assessmentsheading', 'block_cynaris_stats'),
+            'colactivity' => get_string('assessment_col_activity', 'block_cynaris_stats'),
+            'colcourse' => get_string('assessment_col_course', 'block_cynaris_stats'),
+            'coltype' => get_string('assessment_col_type', 'block_cynaris_stats'),
+            'colscore' => get_string('assessment_col_score', 'block_cynaris_stats'),
+            'coldate' => get_string('assessment_col_date', 'block_cynaris_stats'),
+            'hasassessments' => !empty($assessments),
+            'assessments' => $assessments,
+            'noassessmentstext' => get_string('noassessments', 'block_cynaris_stats'),
             'backurl' => $backurl,
             'backlabel' => $backlabel,
         ];
@@ -421,5 +434,37 @@ class progress_helper {
             'labels' => $labels,
             'values' => $values,
         ];
+    }
+
+    /**
+     * Build a structured list of recent graded assessments (quizzes, assignments, manual items).
+     *
+     * @param array $activitygrades Normalized activity grade rows.
+     * @return array
+     */
+    protected static function build_assessment_results_list(array $activitygrades): array {
+        $items = [];
+        $dateformat = get_string('strftimedateshort', 'langconfig');
+        $ordered = array_reverse($activitygrades);
+
+        foreach (array_slice($ordered, 0, 10) as $grade) {
+            $coursecontext = \context_course::instance((int)$grade->courseid);
+            $ts = !empty($grade->timemodified) ? (int)$grade->timemodified : (int)$grade->timecreated;
+            $type = !empty($grade->itemmodule) ? ucfirst((string)$grade->itemmodule) : ucfirst((string)$grade->itemtype);
+            $items[] = [
+                'activity' => !empty($grade->itemname)
+                    ? format_string($grade->itemname, true, ['context' => $coursecontext, 'escape' => false])
+                    : $type,
+                'course' => format_string($grade->courseshortname ?: $grade->coursefullname, true, [
+                    'context' => $coursecontext,
+                    'escape' => false,
+                ]),
+                'type' => $type,
+                'score' => number_format($grade->percentage, 2) . '%',
+                'date' => $ts > 0 ? userdate($ts, $dateformat) : get_string('unavailable', 'block_cynaris_stats'),
+            ];
+        }
+
+        return $items;
     }
 }

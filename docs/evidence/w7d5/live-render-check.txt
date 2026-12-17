@@ -1,0 +1,10 @@
+﻿=== USER: admin ===
+Student: Admin User | Enrolled: 1 | Graded: 0 | Avg: Unavailable
+Charts JSON valid: YES
+Rendered HTML length: 4017 bytes
+
+=== USER: w7d1_student ===
+Student: Cynaris Student | Enrolled: 0 | Graded: 0 | Avg: Unavailable
+Charts JSON valid: YES
+Rendered HTML length: 4137 bytes
+

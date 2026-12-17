@@ -96,7 +96,7 @@ class block_cynaris_stats extends block_base {
             $this->content->footer = \html_writer::link(
                 $dashboardurl,
                 get_string('viewprogressdashboard', 'block_cynaris_stats'),
-                ['class' => 'btn btn-primary btn-sm w-100 mt-2']
+                ['class' => 'btn cynaris-btn-plum btn-sm w-100 mt-2']
             );
         }
 

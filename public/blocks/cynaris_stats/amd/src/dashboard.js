@@ -37,6 +37,23 @@ define(['core/chartjs'], function(Chart) {
     };
 
     /**
+     * Hide loading indicator and clear aria-busy once a chart wrapper settles.
+     *
+     * @param {HTMLElement} canvas
+     */
+    const markWrapperReady = function(canvas) {
+        const wrapper = canvas.closest('.cynaris-chart-canvas-wrap');
+        if (!wrapper) {
+            return;
+        }
+        wrapper.setAttribute('aria-busy', 'false');
+        const loader = wrapper.querySelector('.cynaris-chart-loading');
+        if (loader) {
+            loader.classList.add('is-hidden');
+        }
+    };
+
+    /**
      * Safely create a Chart.js chart when canvas and data exist.
      *
      * @param {HTMLElement} container
@@ -48,14 +65,19 @@ define(['core/chartjs'], function(Chart) {
         const canvas = container.querySelector('#' + canvasId);
         if (!canvas || !dataset || !dataset.hasData || !Array.isArray(dataset.values) || dataset.values.length === 0) {
             destroyExistingChart(canvasId);
+            if (canvas) {
+                markWrapperReady(canvas);
+            }
             return;
         }
         destroyExistingChart(canvasId);
         const ctx = canvas.getContext('2d');
         if (!ctx) {
+            markWrapperReady(canvas);
             return;
         }
         chartInstances[canvasId] = new Chart(ctx, configBuilder(dataset));
+        markWrapperReady(canvas);
     };
 
     return {
@@ -85,7 +107,7 @@ define(['core/chartjs'], function(Chart) {
             const avgAxisLabel = labels.avgGradeAxis || 'Average Grade (%)';
             const pctAxisLabel = labels.gradePercentAxis || 'Score (%)';
 
-            // 1. Performance by Course (Bar chart).
+            // 1. Performance by Course (Plum Bar chart).
             renderChart(container, 'cynaris-chart-course-performance', payload.coursePerformance, function(data) {
                 return {
                     type: 'bar',
@@ -94,8 +116,8 @@ define(['core/chartjs'], function(Chart) {
                         datasets: [{
                             label: avgAxisLabel,
                             data: data.values,
-                            backgroundColor: 'rgba(15, 111, 255, 0.75)',
-                            borderColor: 'rgba(15, 111, 255, 1)',
+                            backgroundColor: 'rgba(91, 44, 111, 0.82)',
+                            borderColor: '#4A235A',
                             borderWidth: 1,
                             borderRadius: 6
                         }]
@@ -117,7 +139,7 @@ define(['core/chartjs'], function(Chart) {
                 };
             });
 
-            // 2. Grade Distribution (Doughnut chart).
+            // 2. Grade Distribution (Plum & Mauve Doughnut chart).
             renderChart(container, 'cynaris-chart-grade-distribution', payload.gradeDistribution, function(data) {
                 return {
                     type: 'doughnut',
@@ -126,11 +148,12 @@ define(['core/chartjs'], function(Chart) {
                         datasets: [{
                             data: data.values,
                             backgroundColor: [
-                                '#198754',
-                                '#0d6efd',
-                                '#ffc107',
-                                '#dc3545'
+                                '#5B2C6F',
+                                '#8E44AD',
+                                '#B388EB',
+                                '#D2B4DE'
                             ],
+                            borderColor: '#ffffff',
                             borderWidth: 2
                         }]
                     },
@@ -146,7 +169,7 @@ define(['core/chartjs'], function(Chart) {
                 };
             });
 
-            // 3. Progress Over Time (Line chart).
+            // 3. Progress Over Time (Mauve Line chart).
             renderChart(container, 'cynaris-chart-progress-time', payload.progressOverTime, function(data) {
                 return {
                     type: 'line',
@@ -155,11 +178,12 @@ define(['core/chartjs'], function(Chart) {
                         datasets: [{
                             label: pctAxisLabel,
                             data: data.values,
-                            borderColor: '#0d6efd',
-                            backgroundColor: 'rgba(13, 110, 253, 0.14)',
+                            borderColor: '#7D3C98',
+                            backgroundColor: 'rgba(179, 136, 235, 0.24)',
                             fill: true,
                             tension: 0.25,
-                            pointRadius: 4
+                            pointRadius: 4,
+                            pointBackgroundColor: '#5B2C6F'
                         }]
                     },
                     options: {
@@ -179,7 +203,7 @@ define(['core/chartjs'], function(Chart) {
                 };
             });
 
-            // 4. Assignment Performance (Bar chart).
+            // 4. Assignment Performance (Mauve Bar chart).
             renderChart(container, 'cynaris-chart-assignment-performance', payload.assignmentPerformance, function(data) {
                 return {
                     type: 'bar',
@@ -188,8 +212,8 @@ define(['core/chartjs'], function(Chart) {
                         datasets: [{
                             label: pctAxisLabel,
                             data: data.values,
-                            backgroundColor: 'rgba(25, 135, 84, 0.75)',
-                            borderColor: 'rgba(25, 135, 84, 1)',
+                            backgroundColor: 'rgba(142, 68, 173, 0.78)',
+                            borderColor: '#6C3483',
                             borderWidth: 1,
                             borderRadius: 6
                         }]
