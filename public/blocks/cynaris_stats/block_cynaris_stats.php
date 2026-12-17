@@ -89,6 +89,17 @@ class block_cynaris_stats extends block_base {
         $data = stats_helper::get_dashboard_data($this->page->context, $this->page->course);
         $this->content->text = $OUTPUT->render_from_template('block_cynaris_stats/stats_dashboard', $data);
 
+        if (!empty($data['authorized'])) {
+            $dashboardurl = new \moodle_url('/blocks/cynaris_stats/dashboard.php', [
+                'courseid' => (int)$this->page->course->id,
+            ]);
+            $this->content->footer = \html_writer::link(
+                $dashboardurl,
+                get_string('viewprogressdashboard', 'block_cynaris_stats'),
+                ['class' => 'btn btn-primary btn-sm w-100 mt-2']
+            );
+        }
+
         return $this->content;
     }
 }

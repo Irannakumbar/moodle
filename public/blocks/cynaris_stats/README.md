@@ -113,14 +113,14 @@ When updating `block_cynaris_stats` to a newer version:
 ---
 
 ## 12. Purpose of Important Files
-- `block_cynaris_stats.php`: Main block class extending `block_base`; defines `init()`, `applicable_formats()`, `has_config()`, `instance_allow_multiple()`, and `get_content()`.
-- `classes/stats_helper.php`: Computes permission-scoped statistics using Moodle APIs and parameterized `$DB` queries.
+- `block_cynaris_stats.php`: Main block class extending `block_base`; defines `init()`, `applicable_formats()`, `has_config()`, `instance_allow_multiple()`, and `get_content()` (with footer link to `dashboard.php`).
+- `dashboard.php`: Full-page Student Academic Progress Dashboard controller enforcing `require_login()`, loading `progress_helper`, and invoking `block_cynaris_stats/dashboard`.
+- `classes/stats_helper.php`: Computes permission-scoped block overview statistics using Moodle APIs and parameterized `$DB` queries.
+- `classes/progress_helper.php`: Retrieves logged-in student grade records from `{grade_grades}`, `{grade_items}`, `{course}`, and `{course_categories}` and builds normalized Chart.js JSON datasets.
 - `classes/privacy/provider.php`: Privacy subsystem `null_provider` declaring that the block stores no personal data.
-- `version.php`: Declares plugin component (`block_cynaris_stats`), version, Moodle compatibility, maturity, and release.
-- `lang/en/block_cynaris_stats.php`: Holds localized English UI and capability strings loaded via `get_string()`.
-- `db/access.php`: Defines plugin capabilities (`myaddinstance`, `addinstance`, `viewglobalstats`).
-- `templates/stats_dashboard.mustache` & `styles.css`: Responsive, theme-compatible dashboard card layout.
-- `tests/block_cynaris_stats_test.php`: PHPUnit `advanced_testcase` verifying initialization, permissions, completion, and rendering.
+- `amd/src/dashboard.js` & `amd/build/dashboard.min.js`: Moodle AMD module using `core/chartjs` (`v4.5.1`) to render the four responsive progress charts and cleanly destroy prior instances.
+- `templates/stats_dashboard.mustache` & `templates/progress_dashboard.mustache` & `styles.css`: Responsive, theme-compatible dashboard card layouts and chart containers.
+- `tests/block_cynaris_stats_test.php` & `tests/progress_helper_test.php`: PHPUnit `advanced_testcase` suites verifying W7D3 block stats and W7D4 grade/Chart.js datasets (`11 tests, 89 assertions`).
 
 ---
 
