@@ -1,0 +1,95 @@
+{{!
+    @package local_cynaris_aitutor
+    @copyright 2026 Iranna Kumbar (Cynaris Solutions Internship)
+    @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+}}
+<div id="{{containerid}}" class="cynaris-aitutor-wrap">
+    <div class="cynaris-aitutor-header">
+        <div>
+            <h2 class="cynaris-aitutor-title">{{#str}}tutorheading, local_cynaris_aitutor{{/str}}</h2>
+            <p class="cynaris-aitutor-subtitle">{{#str}}tutorsubtitle, local_cynaris_aitutor{{/str}}</p>
+        </div>
+        <div class="cynaris-aitutor-actions">
+            <button type="button" class="btn cynaris-aitutor-btn-outline btn-sm" data-region="clear-chat">
+                {{#str}}clearbutton, local_cynaris_aitutor{{/str}}
+            </button>
+            <a href="{{backurl}}" class="btn cynaris-aitutor-btn-outline btn-sm">
+                {{#str}}backtodashboard, local_cynaris_aitutor{{/str}}
+            </a>
+        </div>
+    </div>
+
+    {{^configured}}
+        <div class="alert cynaris-aitutor-notice" role="status">
+            {{#str}}notconfigurednotice, local_cynaris_aitutor{{/str}}
+        </div>
+    {{/configured}}
+
+    <div class="cynaris-aitutor-controls">
+        <label for="{{containerid}}-course" class="cynaris-aitutor-label">
+            {{#str}}coursecontextlabel, local_cynaris_aitutor{{/str}}
+        </label>
+        <select id="{{containerid}}-course" class="form-control cynaris-aitutor-select" data-region="course-select">
+            {{#courseoptions}}
+                <option value="{{id}}" {{#selected}}selected{{/selected}}>{{label}}</option>
+            {{/courseoptions}}
+        </select>
+    </div>
+
+    <div class="cynaris-aitutor-starters" aria-label="Suggested prompts">
+        {{#starters}}
+            <button type="button" class="cynaris-aitutor-chip" data-region="starter-chip" data-prompt="{{.}}">
+                {{.}}
+            </button>
+        {{/starters}}
+    </div>
+
+    <div class="cynaris-aitutor-thread" data-region="thread" aria-live="polite">
+        {{^hasinitialmessages}}
+            <div class="cynaris-aitutor-empty" data-region="empty-state">
+                {{#str}}emptythread, local_cynaris_aitutor{{/str}}
+            </div>
+        {{/hasinitialmessages}}
+        {{#initialmessages}}
+            <div class="cynaris-aitutor-msg {{#isstudent}}cynaris-aitutor-msg-student{{/isstudent}}{{^isstudent}}cynaris-aitutor-msg-tutor{{/isstudent}}">
+                <div class="cynaris-aitutor-msg-meta">
+                    <span class="cynaris-aitutor-role">{{rolelabel}}</span>
+                    {{#providerlabel}}
+                        <span class="cynaris-aitutor-provider-badge">{{providerlabel}}</span>
+                    {{/providerlabel}}
+                </div>
+                <div class="cynaris-aitutor-msg-body">{{text}}</div>
+            </div>
+        {{/initialmessages}}
+    </div>
+
+    <div class="cynaris-aitutor-loading d-none" data-region="loading" role="status" aria-busy="true">
+        {{#str}}thinking, local_cynaris_aitutor{{/str}}
+    </div>
+
+    <div class="alert cynaris-aitutor-error {{^hasinitialerror}}d-none{{/hasinitialerror}}" data-region="error-box" role="alert">
+        {{initialerror}}
+    </div>
+
+    <form method="post" action="{{formaction}}" class="cynaris-aitutor-form" data-region="ask-form">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <label for="{{containerid}}-question" class="cynaris-aitutor-label">
+            {{#str}}questionlabel, local_cynaris_aitutor{{/str}}
+        </label>
+        <textarea
+            id="{{containerid}}-question"
+            name="question"
+            rows="3"
+            maxlength="{{maxlength}}"
+            class="form-control cynaris-aitutor-textarea"
+            data-region="question-input"
+            placeholder="{{#str}}questionplaceholder, local_cynaris_aitutor{{/str}}"
+            required></textarea>
+        <div class="cynaris-aitutor-form-footer">
+            <span class="cynaris-aitutor-hint" data-region="char-count">0 / {{maxlength}}</span>
+            <button type="submit" class="btn cynaris-aitutor-btn-plum" data-region="submit-btn">
+                {{#str}}askbutton, local_cynaris_aitutor{{/str}}
+            </button>
+        </div>
+    </form>
+</div>

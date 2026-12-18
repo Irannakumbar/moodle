@@ -72,7 +72,7 @@ class block_cynaris_stats extends block_base {
      * @return \stdClass
      */
     public function get_content(): \stdClass {
-        global $OUTPUT;
+        global $CFG, $OUTPUT;
 
         if ($this->content !== null) {
             return $this->content;
@@ -93,11 +93,25 @@ class block_cynaris_stats extends block_base {
             $dashboardurl = new \moodle_url('/blocks/cynaris_stats/dashboard.php', [
                 'courseid' => (int)$this->page->course->id,
             ]);
-            $this->content->footer = \html_writer::link(
+            $footerlinks = \html_writer::link(
                 $dashboardurl,
                 get_string('viewprogressdashboard', 'block_cynaris_stats'),
                 ['class' => 'btn cynaris-btn-plum btn-sm w-100 mt-2']
             );
+
+            $tutorpath = $CFG->dirroot . '/local/cynaris_aitutor/index.php';
+            if (file_exists($tutorpath) && has_capability('local/cynaris_aitutor:use', \context_system::instance())) {
+                $tutorurl = new \moodle_url('/local/cynaris_aitutor/index.php', [
+                    'courseid' => (int)$this->page->course->id,
+                ]);
+                $footerlinks .= \html_writer::link(
+                    $tutorurl,
+                    get_string('openaitutor', 'block_cynaris_stats'),
+                    ['class' => 'btn btn-outline-secondary btn-sm w-100 mt-2']
+                );
+            }
+
+            $this->content->footer = $footerlinks;
         }
 
         return $this->content;
