@@ -68,7 +68,10 @@
     </div>
 
     <div class="alert cynaris-aitutor-error {{^hasinitialerror}}d-none{{/hasinitialerror}}" data-region="error-box" role="alert">
-        {{initialerror}}
+        <span data-region="error-text">{{initialerror}}</span>
+        <button type="button" class="btn cynaris-aitutor-btn-outline btn-sm ml-2 d-none" data-region="retry-btn">
+            {{#str}}retrybutton, local_cynaris_aitutor{{/str}}
+        </button>
     </div>
 
     <form method="post" action="{{formaction}}" class="cynaris-aitutor-form" data-region="ask-form">

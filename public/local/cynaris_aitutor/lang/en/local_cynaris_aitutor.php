@@ -65,6 +65,7 @@ $string['generalstudies'] = 'General Learning (All Courses)';
 $string['questionlabel'] = 'Your study question';
 $string['questionplaceholder'] = 'Ask about a topic, concept, or quiz preparation question...';
 $string['askbutton'] = 'Ask AI Tutor';
+$string['retrybutton'] = 'Retry';
 $string['clearbutton'] = 'New Topic';
 $string['backtodashboard'] = 'Back to Dashboard';
 $string['thinking'] = 'Thinking and checking tutor response...';

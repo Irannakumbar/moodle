@@ -312,4 +312,25 @@ final class ai_service_test extends \advanced_testcase {
         $this->assertSame(get_string('error_rate_limited', 'local_cynaris_aitutor'), $r3['error']);
         $this->assertCount(2, $history);
     }
+
+    /**
+     * Scenario 11: Provider health status reports readiness without exposing API keys.
+     */
+    public function test_health_status_hides_api_keys(): void {
+        $history = [];
+        $service = $this->create_mocked_service([], $history, [
+            'groqapikey' => 'super-secret-groq-key',
+            'openrouterapikey' => '',
+        ]);
+
+        $health = $service->get_health_status();
+        $json = json_encode($health);
+
+        $this->assertTrue($health['ok']);
+        $this->assertTrue($health['providers']['groq']['configured']);
+        $this->assertFalse($health['providers']['openrouter']['configured']);
+        $this->assertSame('groq', $health['primaryprovider']);
+        $this->assertSame('openrouter', $health['fallbackprovider']);
+        $this->assertStringNotContainsString('super-secret-groq-key', $json);
+    }
 }

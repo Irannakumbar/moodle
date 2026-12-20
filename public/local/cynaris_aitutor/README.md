@@ -38,8 +38,9 @@ Moodle local plugin implementing a secure, permission-controlled AI Study Tutor 
 - `classes/ai_service.php` — Primary Groq + automatic OpenRouter fallback orchestrator (`core\http_client`)
 - `classes/external/ask_tutor.php` — Moodle external API entrypoint
 - `classes/privacy/provider.php` — External API metadata + empty DB user data provider
-- `index.php`, `templates/tutor_page.mustache`, `styles.css`, `amd/src/tutor.js`, `amd/build/tutor.min.js` — Plum & Mauve UI
-- `tests/ai_service_test.php` — PHPUnit tests covering all 10 mocked scenarios
+- `index.php`, `health.php`, `templates/tutor_page.mustache`, `styles.css`, `amd/src/tutor.js`, `amd/build/tutor.min.js` — Plum & Mauve UI with retry button + safe JSON health endpoint
+- `.env.example` — Reference config/environment variable names (placeholder values only)
+- `tests/ai_service_test.php` — PHPUnit tests covering all 10 mocked scenarios + health status secret masking
 
 ## Verification
 

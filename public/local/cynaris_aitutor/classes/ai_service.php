@@ -101,6 +101,39 @@ class ai_service {
     }
 
     /**
+     * Return safe provider health and availability metadata without exposing API keys.
+     *
+     * @return array
+     */
+    public function get_health_status(): array {
+        $groqready = ($this->config['groqapikey'] !== '' && filter_var($this->config['groqendpoint'], FILTER_VALIDATE_URL) !== false);
+        $openrouterready = (
+            $this->config['openrouterapikey'] !== ''
+            && filter_var($this->config['openrouterendpoint'], FILTER_VALIDATE_URL) !== false
+        );
+
+        return [
+            'ok' => $this->config['enabled'] && ($groqready || $openrouterready),
+            'enabled' => $this->config['enabled'],
+            'primaryprovider' => self::PROVIDER_GROQ,
+            'fallbackprovider' => self::PROVIDER_OPENROUTER,
+            'providers' => [
+                self::PROVIDER_GROQ => [
+                    'configured' => $groqready,
+                    'model' => $this->config['groqmodel'],
+                ],
+                self::PROVIDER_OPENROUTER => [
+                    'configured' => $openrouterready,
+                    'model' => $this->config['openroutermodel'],
+                ],
+            ],
+            'timeoutseconds' => $this->config['timeout'],
+            'maxquestionlength' => $this->config['maxquestionlength'],
+            'ratelimitperminute' => $this->config['ratelimitperminute'],
+        ];
+    }
+
+    /**
      * Ask a study question: validates input, checks rate limit, calls Groq then falls back to OpenRouter.
      *
      * @param int $userid Authenticated non-guest user ID (used only for local rate limiting).

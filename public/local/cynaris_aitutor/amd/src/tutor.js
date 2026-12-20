@@ -86,6 +86,8 @@ define(['core/ajax'], function(Ajax) {
             var thread = root.querySelector('[data-region="thread"]');
             var loading = root.querySelector('[data-region="loading"]');
             var errorBox = root.querySelector('[data-region="error-box"]');
+            var errorText = root.querySelector('[data-region="error-text"]');
+            var retryBtn = root.querySelector('[data-region="retry-btn"]');
             var submitBtn = root.querySelector('[data-region="submit-btn"]');
             var clearBtn = root.querySelector('[data-region="clear-chat"]');
             var charCount = root.querySelector('[data-region="char-count"]');
@@ -93,16 +95,31 @@ define(['core/ajax'], function(Ajax) {
 
             var history = [];
             var inFlight = false;
+            var lastQuestion = '';
 
-            function setError(message) {
+            function setError(message, canRetry) {
                 if (!errorBox) {
                     return;
                 }
                 if (message) {
-                    errorBox.textContent = message;
+                    if (errorText) {
+                        errorText.textContent = message;
+                    } else {
+                        errorBox.textContent = message;
+                    }
+                    if (retryBtn) {
+                        retryBtn.classList.toggle('d-none', !canRetry);
+                    }
                     errorBox.classList.remove('d-none');
                 } else {
-                    errorBox.textContent = '';
+                    if (errorText) {
+                        errorText.textContent = '';
+                    } else {
+                        errorBox.textContent = '';
+                    }
+                    if (retryBtn) {
+                        retryBtn.classList.add('d-none');
+                    }
                     errorBox.classList.add('d-none');
                 }
             }
@@ -154,6 +171,53 @@ define(['core/ajax'], function(Ajax) {
                 });
             }
 
+            function sendQuestion(question) {
+                var courseId = courseSelect ? parseInt(courseSelect.value, 10) || 0 : 0;
+                lastQuestion = question;
+                setError('', false);
+                setLoading(true);
+
+                Ajax.call([{
+                    methodname: 'local_cynaris_aitutor_ask_tutor',
+                    args: {
+                        question: question,
+                        courseid: courseId,
+                        history: JSON.stringify(history.slice(-6))
+                    }
+                }])[0].done(function(res) {
+                    setLoading(false);
+                    if (!res || !res.success) {
+                        setError((res && res.error) ? res.error : strings.networkError, true);
+                        return;
+                    }
+
+                    var providerLabel = res.provider === 'openrouter'
+                        ? strings.providerOpenRouter
+                        : strings.providerGroq;
+
+                    appendMessage(thread, true, strings.roleStudent, question, '');
+                    appendMessage(thread, false, strings.roleTutor, res.response, providerLabel);
+
+                    history.push({role: 'user', content: question});
+                    history.push({role: 'assistant', content: res.response});
+                    lastQuestion = '';
+                    input.value = '';
+                    updateCounter();
+                }).fail(function(err) {
+                    setLoading(false);
+                    var msg = (err && err.message) ? err.message : strings.networkError;
+                    setError(msg, true);
+                });
+            }
+
+            if (retryBtn) {
+                retryBtn.addEventListener('click', function() {
+                    if (!inFlight && lastQuestion) {
+                        sendQuestion(lastQuestion);
+                    }
+                });
+            }
+
             if (form) {
                 form.addEventListener('submit', function(event) {
                     event.preventDefault();
@@ -163,48 +227,15 @@ define(['core/ajax'], function(Ajax) {
 
                     var question = input.value.trim();
                     if (!question) {
-                        setError(strings.emptyQuestion);
+                        setError(strings.emptyQuestion, false);
                         return;
                     }
                     if (question.length > maxLength) {
-                        setError(strings.tooLong);
+                        setError(strings.tooLong, false);
                         return;
                     }
 
-                    var courseId = courseSelect ? parseInt(courseSelect.value, 10) || 0 : 0;
-                    setError('');
-                    setLoading(true);
-
-                    Ajax.call([{
-                        methodname: 'local_cynaris_aitutor_ask_tutor',
-                        args: {
-                            question: question,
-                            courseid: courseId,
-                            history: JSON.stringify(history.slice(-6))
-                        }
-                    }])[0].done(function(res) {
-                        setLoading(false);
-                        if (!res || !res.success) {
-                            setError((res && res.error) ? res.error : strings.networkError);
-                            return;
-                        }
-
-                        var providerLabel = res.provider === 'openrouter'
-                            ? strings.providerOpenRouter
-                            : strings.providerGroq;
-
-                        appendMessage(thread, true, strings.roleStudent, question, '');
-                        appendMessage(thread, false, strings.roleTutor, res.response, providerLabel);
-
-                        history.push({role: 'user', content: question});
-                        history.push({role: 'assistant', content: res.response});
-                        input.value = '';
-                        updateCounter();
-                    }).fail(function(err) {
-                        setLoading(false);
-                        var msg = (err && err.message) ? err.message : strings.networkError;
-                        setError(msg);
-                    });
+                    sendQuestion(question);
                 });
             }
         }

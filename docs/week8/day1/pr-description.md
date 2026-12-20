@@ -23,6 +23,6 @@ Implemented the **Cynaris AI Tutor** (`local_cynaris_aitutor`) for Moodle `5.2.6
 ## Testing
 - `php -l` passed on all 14 PHP files; `node --check` passed on `tutor.js` and `tutor.min.js`.
 - `php admin/cli/upgrade.php --non-interactive` installed `local_cynaris_aitutor` (`2026121800`) cleanly.
-- `php vendor\bin\phpunit public\local\cynaris_aitutor\tests\ai_service_test.php`: **OK (10 tests, 50 assertions)** covering Groq success, OpenRouter fallback, dual outage, 401 auth errors, timeouts, empty input, guest access denial, invalid JSON, long input/PII guard, and rate limiting.
+- `php vendor\bin\phpunit public\local\cynaris_aitutor\tests\ai_service_test.php`: **OK (11 tests, 56 assertions)** covering Groq success, OpenRouter fallback, dual outage, 401 auth errors, timeouts, empty input, guest access denial, invalid JSON, long input/PII guard, rate limiting, and health status key masking.
 - `php vendor\bin\phpunit --testsuite block_cynaris_stats_testsuite`: **Tests: 11, Assertions: 96, Deprecations: 2** (0 failures/errors; 2 PHP 8.5 core deprecations).
 ```
