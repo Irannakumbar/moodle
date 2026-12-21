@@ -1,0 +1,5 @@
+﻿Plugin version: 2026121800
+External service registered: local_cynaris_aitutor\external\ask_tutor::execute
+Capability registered: local/cynaris_aitutor:use
+Student template render length: 3046 bytes
+Contains Plum theme button: YES
