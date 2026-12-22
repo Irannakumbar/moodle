@@ -34,4 +34,13 @@ $functions = [
         'loginrequired' => true,
         'capabilities' => 'local/cynaris_aitutor:use',
     ],
+    'local_cynaris_aitutor_get_recommendations' => [
+        'classname' => 'local_cynaris_aitutor\external\get_recommendations',
+        'methodname' => 'execute',
+        'description' => 'Generate personalized AI learning recommendations from grade and completion data.',
+        'type' => 'read',
+        'ajax' => true,
+        'loginrequired' => true,
+        'capabilities' => 'local/cynaris_aitutor:use',
+    ],
 ];
