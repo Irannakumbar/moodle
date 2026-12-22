@@ -111,6 +111,16 @@ class block_cynaris_stats extends block_base {
                 );
             }
 
+            $recpath = $CFG->dirroot . '/local/cynaris_aitutor/recommendations.php';
+            if (file_exists($recpath) && has_capability('local/cynaris_aitutor:use', \context_system::instance())) {
+                $recurl = new \moodle_url('/local/cynaris_aitutor/recommendations.php');
+                $footerlinks .= \html_writer::link(
+                    $recurl,
+                    get_string('airecommendations', 'block_cynaris_stats'),
+                    ['class' => 'btn btn-outline-secondary btn-sm w-100 mt-2']
+                );
+            }
+
             $this->content->footer = $footerlinks;
         }
 
