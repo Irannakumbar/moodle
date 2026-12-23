@@ -1,0 +1,41 @@
+﻿
+Deprecated: The backtick (`) operator is deprecated, use shell_exec() instead in D:\moodle-development\moodle\public\lib\moodlelib.php on line 9250
+php.exe : PHP Deprecated:  The backtick (`) operator is deprecated, use shell_exec() instead in 
+D:\moodle-development\moodle\public\lib\moodlelib.php on line 9250
+At line:1 char:272
++ ... lyContinue; & "C:\php\php.exe" -d error_reporting=24575 vendor\bin\ph ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PHP Deprecated:...hp on line 9250:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Moodle 5.2.6+ (Build: 20261215)
+Php: 8.5.12, pgsql: 16.15, OS: Windows NT 10.0 AMD64
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.12
+Configuration: D:\moodle-development\moodle\phpunit.xml
+
+...D.                                                               5 / 5 (100%)
+
+Time: 00:04.493, Memory: 54.00 MB
+
+1 test triggered 2 PHP deprecations:
+
+1) D:\moodle-development\moodle\public\lib\dml\pgsql_native_moodle_database.php:1064
+Using null as an array offset is deprecated, use an empty string instead
+
+Triggered by:
+
+* local_cynaris_aitutor\recommendation_service_test::test_real_moodle_grade_and_completion_snapshot
+  D:\moodle-development\moodle\public\local\cynaris_aitutor\tests\recommendation_service_test.php:210
+
+2) D:\moodle-development\moodle\public\lib\dml\pgsql_native_moodle_database.php:1068
+Using null as an array offset is deprecated, use an empty string instead
+
+Triggered by:
+
+* local_cynaris_aitutor\recommendation_service_test::test_real_moodle_grade_and_completion_snapshot
+  D:\moodle-development\moodle\public\local\cynaris_aitutor\tests\recommendation_service_test.php:210
+
+OK, but there were issues!
+Tests: 5, Assertions: 23, Deprecations: 2.

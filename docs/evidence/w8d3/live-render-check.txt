@@ -1,0 +1,6 @@
+﻿External service: local_cynaris_aitutor\external\get_recommendations::execute
+Provider: rule_based
+Summary: You are not enrolled in any visible courses yet. Enrol in a course to unlock personalized recommendations.
+Recommendations count: 1
+Rendered HTML length: 2587 bytes
+Contains Plum card: YES

@@ -1,0 +1,88 @@
+{{!
+    @package local_cynaris_aitutor
+    @copyright 2026 Iranna Kumbar (Cynaris Solutions Internship)
+    @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+}}
+<div class="cynaris-aitutor-wrap">
+    <div class="cynaris-aitutor-header">
+        <div>
+            <h2 class="cynaris-aitutor-title">{{#str}}recheading, local_cynaris_aitutor{{/str}}</h2>
+            <p class="cynaris-aitutor-subtitle">{{#str}}recsubtitle, local_cynaris_aitutor{{/str}}</p>
+        </div>
+        <div class="cynaris-aitutor-actions">
+            <a href="{{tutorurl}}" class="btn cynaris-aitutor-btn-plum btn-sm">
+                {{#str}}openaitutor, local_cynaris_aitutor{{/str}}
+            </a>
+            <a href="{{dashboardurl}}" class="btn cynaris-aitutor-btn-outline btn-sm">
+                {{#str}}backtodashboard, local_cynaris_aitutor{{/str}}
+            </a>
+        </div>
+    </div>
+
+    <div class="cynaris-rec-summary">
+        <span class="cynaris-aitutor-provider-badge">{{providerlabel}}</span>
+        <p class="mb-0 mt-2">{{summary}}</p>
+    </div>
+
+    <div class="cynaris-rec-kpis">
+        <div class="cynaris-rec-kpi">
+            <span class="cynaris-rec-kpi-label">{{#str}}rec_kpi_courses, local_cynaris_aitutor{{/str}}</span>
+            <strong class="cynaris-rec-kpi-value">{{enrolledcount}}</strong>
+        </div>
+        <div class="cynaris-rec-kpi">
+            <span class="cynaris-rec-kpi-label">{{#str}}rec_kpi_graded, local_cynaris_aitutor{{/str}}</span>
+            <strong class="cynaris-rec-kpi-value">{{gradedcount}}</strong>
+        </div>
+        <div class="cynaris-rec-kpi">
+            <span class="cynaris-rec-kpi-label">{{#str}}rec_kpi_average, local_cynaris_aitutor{{/str}}</span>
+            <strong class="cynaris-rec-kpi-value">{{overallaverage}}</strong>
+        </div>
+        <div class="cynaris-rec-kpi">
+            <span class="cynaris-rec-kpi-label">{{#str}}rec_kpi_completion, local_cynaris_aitutor{{/str}}</span>
+            <strong class="cynaris-rec-kpi-value">{{completionpercent}}</strong>
+        </div>
+    </div>
+
+    <h3 class="cynaris-rec-section-title">{{#str}}rec_action_plan, local_cynaris_aitutor{{/str}}</h3>
+    {{#hasrecommendations}}
+        <div class="cynaris-rec-grid">
+            {{#recommendations}}
+                <div class="cynaris-rec-card cynaris-rec-priority-{{priorityclass}}">
+                    <div class="cynaris-rec-card-top">
+                        <span class="cynaris-rec-badge">{{category}}</span>
+                        <span class="cynaris-rec-priority">{{priority}} Priority</span>
+                    </div>
+                    <h4 class="cynaris-rec-card-title">{{title}}</h4>
+                    <p class="cynaris-rec-reason">{{reason}}</p>
+                    <p class="cynaris-rec-action"><strong>Next step:</strong> {{action}}</p>
+                </div>
+            {{/recommendations}}
+        </div>
+    {{/hasrecommendations}}
+
+    {{#hascourses}}
+        <h3 class="cynaris-rec-section-title mt-4">{{#str}}rec_course_snapshot, local_cynaris_aitutor{{/str}}</h3>
+        <div class="table-responsive">
+            <table class="table table-sm cynaris-rec-table">
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Average Grade</th>
+                        <th>Graded Items</th>
+                        <th>Completion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#courses}}
+                        <tr>
+                            <td>{{course}}</td>
+                            <td>{{averagegrade}}</td>
+                            <td>{{gradedcount}}</td>
+                            <td>{{completionstatus}}</td>
+                        </tr>
+                    {{/courses}}
+                </tbody>
+            </table>
+        </div>
+    {{/hascourses}}
+</div>

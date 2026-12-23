@@ -61,6 +61,7 @@ $string['loginrequired'] = 'Sign in to view your learning statistics.';
 $string['progressdashboard'] = 'Student Progress Dashboard';
 $string['viewprogressdashboard'] = 'Open Progress Dashboard';
 $string['openaitutor'] = 'Open AI Tutor';
+$string['airecommendations'] = 'AI Study Recommendations';
 $string['studentname'] = 'Student';
 $string['enrolledcourses'] = 'Enrolled Courses';
 $string['gradedactivities'] = 'Graded Activities';
