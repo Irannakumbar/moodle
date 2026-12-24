@@ -1,0 +1,182 @@
+        table_name         |       column_name        |     data_type     | character_maximum_length | is_nullable |                    column_default                     
+---------------------------+--------------------------+-------------------+--------------------------+-------------+-------------------------------------------------------
+ mdl_course                | id                       | bigint            |                          | NO          | nextval('mdl_course_id_seq'::regclass)
+ mdl_course                | category                 | bigint            |                          | NO          | 0
+ mdl_course                | sortorder                | bigint            |                          | NO          | 0
+ mdl_course                | fullname                 | character varying |                     1333 | NO          | ''::character varying
+ mdl_course                | shortname                | character varying |                      255 | NO          | ''::character varying
+ mdl_course                | idnumber                 | character varying |                      100 | NO          | ''::character varying
+ mdl_course                | summary                  | text              |                          | YES         | 
+ mdl_course                | summaryformat            | smallint          |                          | NO          | 0
+ mdl_course                | format                   | character varying |                       21 | NO          | 'topics'::character varying
+ mdl_course                | showgrades               | smallint          |                          | NO          | 1
+ mdl_course                | newsitems                | integer           |                          | NO          | 1
+ mdl_course                | startdate                | bigint            |                          | NO          | 0
+ mdl_course                | enddate                  | bigint            |                          | NO          | 0
+ mdl_course                | relativedatesmode        | smallint          |                          | NO          | 0
+ mdl_course                | marker                   | bigint            |                          | NO          | 0
+ mdl_course                | maxbytes                 | bigint            |                          | NO          | 0
+ mdl_course                | legacyfiles              | smallint          |                          | NO          | 0
+ mdl_course                | showreports              | smallint          |                          | NO          | 0
+ mdl_course                | visible                  | smallint          |                          | NO          | 1
+ mdl_course                | visibleold               | smallint          |                          | NO          | 1
+ mdl_course                | downloadcontent          | smallint          |                          | YES         | 
+ mdl_course                | groupmode                | smallint          |                          | NO          | 0
+ mdl_course                | groupmodeforce           | smallint          |                          | NO          | 0
+ mdl_course                | defaultgroupingid        | bigint            |                          | NO          | 0
+ mdl_course                | lang                     | character varying |                       30 | NO          | ''::character varying
+ mdl_course                | calendartype             | character varying |                       30 | NO          | ''::character varying
+ mdl_course                | theme                    | character varying |                       50 | NO          | ''::character varying
+ mdl_course                | timecreated              | bigint            |                          | NO          | 0
+ mdl_course                | timemodified             | bigint            |                          | NO          | 0
+ mdl_course                | requested                | smallint          |                          | NO          | 0
+ mdl_course                | enablecompletion         | smallint          |                          | NO          | 0
+ mdl_course                | completionnotify         | smallint          |                          | NO          | 0
+ mdl_course                | cacherev                 | bigint            |                          | NO          | 0
+ mdl_course                | originalcourseid         | bigint            |                          | YES         | 
+ mdl_course                | showactivitydates        | smallint          |                          | NO          | 1
+ mdl_course                | showcompletionconditions | smallint          |                          | YES         | 
+ mdl_course                | pdfexportfont            | character varying |                       50 | YES         | 
+ mdl_course                | enableaitools            | smallint          |                          | YES         | 
+ mdl_course_completions    | id                       | bigint            |                          | NO          | nextval('mdl_course_completions_id_seq'::regclass)
+ mdl_course_completions    | userid                   | bigint            |                          | NO          | 0
+ mdl_course_completions    | course                   | bigint            |                          | NO          | 0
+ mdl_course_completions    | timeenrolled             | bigint            |                          | NO          | 0
+ mdl_course_completions    | timestarted              | bigint            |                          | NO          | 0
+ mdl_course_completions    | timecompleted            | bigint            |                          | YES         | 
+ mdl_course_completions    | reaggregate              | bigint            |                          | NO          | 0
+ mdl_grade_grades          | id                       | bigint            |                          | NO          | nextval('mdl_grade_grades_id_seq'::regclass)
+ mdl_grade_grades          | itemid                   | bigint            |                          | NO          | 
+ mdl_grade_grades          | userid                   | bigint            |                          | NO          | 
+ mdl_grade_grades          | rawgrade                 | numeric           |                          | YES         | 
+ mdl_grade_grades          | rawgrademax              | numeric           |                          | NO          | 100
+ mdl_grade_grades          | rawgrademin              | numeric           |                          | NO          | 0
+ mdl_grade_grades          | rawscaleid               | bigint            |                          | YES         | 
+ mdl_grade_grades          | usermodified             | bigint            |                          | YES         | 
+ mdl_grade_grades          | finalgrade               | numeric           |                          | YES         | 
+ mdl_grade_grades          | hidden                   | bigint            |                          | NO          | 0
+ mdl_grade_grades          | locked                   | bigint            |                          | NO          | 0
+ mdl_grade_grades          | locktime                 | bigint            |                          | NO          | 0
+ mdl_grade_grades          | exported                 | bigint            |                          | NO          | 0
+ mdl_grade_grades          | overridden               | bigint            |                          | NO          | 0
+ mdl_grade_grades          | excluded                 | bigint            |                          | NO          | 0
+ mdl_grade_grades          | feedback                 | text              |                          | YES         | 
+ mdl_grade_grades          | feedbackformat           | bigint            |                          | NO          | 0
+ mdl_grade_grades          | information              | text              |                          | YES         | 
+ mdl_grade_grades          | informationformat        | bigint            |                          | NO          | 0
+ mdl_grade_grades          | timecreated              | bigint            |                          | YES         | 
+ mdl_grade_grades          | timemodified             | bigint            |                          | YES         | 
+ mdl_grade_grades          | aggregationstatus        | character varying |                       10 | NO          | 'unknown'::character varying
+ mdl_grade_grades          | aggregationweight        | numeric           |                          | YES         | 
+ mdl_grade_grades          | deductedmark             | numeric           |                          | NO          | 0
+ mdl_grade_items           | id                       | bigint            |                          | NO          | nextval('mdl_grade_items_id_seq'::regclass)
+ mdl_grade_items           | courseid                 | bigint            |                          | YES         | 
+ mdl_grade_items           | categoryid               | bigint            |                          | YES         | 
+ mdl_grade_items           | itemname                 | character varying |                     1333 | YES         | 
+ mdl_grade_items           | itemtype                 | character varying |                       30 | NO          | ''::character varying
+ mdl_grade_items           | itemmodule               | character varying |                       30 | YES         | 
+ mdl_grade_items           | iteminstance             | bigint            |                          | YES         | 
+ mdl_grade_items           | itemnumber               | bigint            |                          | YES         | 
+ mdl_grade_items           | iteminfo                 | text              |                          | YES         | 
+ mdl_grade_items           | idnumber                 | character varying |                      255 | YES         | 
+ mdl_grade_items           | calculation              | text              |                          | YES         | 
+ mdl_grade_items           | gradetype                | smallint          |                          | NO          | 1
+ mdl_grade_items           | grademax                 | numeric           |                          | NO          | 100
+ mdl_grade_items           | grademin                 | numeric           |                          | NO          | 0
+ mdl_grade_items           | scaleid                  | bigint            |                          | YES         | 
+ mdl_grade_items           | outcomeid                | bigint            |                          | YES         | 
+ mdl_grade_items           | gradepass                | numeric           |                          | NO          | 0
+ mdl_grade_items           | multfactor               | numeric           |                          | NO          | 1.0
+ mdl_grade_items           | plusfactor               | numeric           |                          | NO          | 0
+ mdl_grade_items           | aggregationcoef          | numeric           |                          | NO          | 0
+ mdl_grade_items           | aggregationcoef2         | numeric           |                          | NO          | 0
+ mdl_grade_items           | sortorder                | bigint            |                          | NO          | 0
+ mdl_grade_items           | display                  | bigint            |                          | NO          | 0
+ mdl_grade_items           | decimals                 | smallint          |                          | YES         | 
+ mdl_grade_items           | hidden                   | bigint            |                          | NO          | 0
+ mdl_grade_items           | locked                   | bigint            |                          | NO          | 0
+ mdl_grade_items           | locktime                 | bigint            |                          | NO          | 0
+ mdl_grade_items           | needsupdate              | bigint            |                          | NO          | 0
+ mdl_grade_items           | weightoverride           | smallint          |                          | NO          | 0
+ mdl_grade_items           | timecreated              | bigint            |                          | YES         | 
+ mdl_grade_items           | timemodified             | bigint            |                          | YES         | 
+ mdl_log                   | id                       | bigint            |                          | NO          | nextval('mdl_log_id_seq'::regclass)
+ mdl_log                   | time                     | bigint            |                          | NO          | 0
+ mdl_log                   | userid                   | bigint            |                          | NO          | 0
+ mdl_log                   | ip                       | character varying |                       45 | NO          | ''::character varying
+ mdl_log                   | course                   | bigint            |                          | NO          | 0
+ mdl_log                   | module                   | character varying |                       20 | NO          | ''::character varying
+ mdl_log                   | cmid                     | bigint            |                          | NO          | 0
+ mdl_log                   | action                   | character varying |                       40 | NO          | ''::character varying
+ mdl_log                   | url                      | character varying |                      100 | NO          | ''::character varying
+ mdl_log                   | info                     | character varying |                      255 | NO          | ''::character varying
+ mdl_logstore_standard_log | id                       | bigint            |                          | NO          | nextval('mdl_logstore_standard_log_id_seq'::regclass)
+ mdl_logstore_standard_log | eventname                | character varying |                      255 | NO          | ''::character varying
+ mdl_logstore_standard_log | component                | character varying |                      100 | NO          | ''::character varying
+ mdl_logstore_standard_log | action                   | character varying |                      100 | NO          | ''::character varying
+ mdl_logstore_standard_log | target                   | character varying |                      100 | NO          | ''::character varying
+ mdl_logstore_standard_log | objecttable              | character varying |                       50 | YES         | 
+ mdl_logstore_standard_log | objectid                 | bigint            |                          | YES         | 
+ mdl_logstore_standard_log | crud                     | character varying |                        1 | NO          | ''::character varying
+ mdl_logstore_standard_log | edulevel                 | smallint          |                          | NO          | 
+ mdl_logstore_standard_log | contextid                | bigint            |                          | NO          | 
+ mdl_logstore_standard_log | contextlevel             | bigint            |                          | NO          | 
+ mdl_logstore_standard_log | contextinstanceid        | bigint            |                          | NO          | 
+ mdl_logstore_standard_log | userid                   | bigint            |                          | NO          | 
+ mdl_logstore_standard_log | courseid                 | bigint            |                          | YES         | 
+ mdl_logstore_standard_log | relateduserid            | bigint            |                          | YES         | 
+ mdl_logstore_standard_log | anonymous                | smallint          |                          | NO          | 0
+ mdl_logstore_standard_log | other                    | text              |                          | YES         | 
+ mdl_logstore_standard_log | timecreated              | bigint            |                          | NO          | 
+ mdl_logstore_standard_log | origin                   | character varying |                       10 | YES         | 
+ mdl_logstore_standard_log | ip                       | character varying |                       45 | YES         | 
+ mdl_logstore_standard_log | realuserid               | bigint            |                          | YES         | 
+ mdl_user                  | id                       | bigint            |                          | NO          | nextval('mdl_user_id_seq'::regclass)
+ mdl_user                  | auth                     | character varying |                       20 | NO          | 'manual'::character varying
+ mdl_user                  | confirmed                | smallint          |                          | NO          | 0
+ mdl_user                  | policyagreed             | smallint          |                          | NO          | 0
+ mdl_user                  | deleted                  | smallint          |                          | NO          | 0
+ mdl_user                  | suspended                | smallint          |                          | NO          | 0
+ mdl_user                  | mnethostid               | bigint            |                          | NO          | 0
+ mdl_user                  | username                 | character varying |                      100 | NO          | ''::character varying
+ mdl_user                  | password                 | character varying |                      255 | NO          | ''::character varying
+ mdl_user                  | idnumber                 | character varying |                      255 | NO          | ''::character varying
+ mdl_user                  | firstname                | character varying |                      100 | NO          | ''::character varying
+ mdl_user                  | lastname                 | character varying |                      100 | NO          | ''::character varying
+ mdl_user                  | email                    | character varying |                      100 | NO          | ''::character varying
+ mdl_user                  | emailstop                | smallint          |                          | NO          | 0
+ mdl_user                  | phone1                   | character varying |                       20 | NO          | ''::character varying
+ mdl_user                  | phone2                   | character varying |                       20 | NO          | ''::character varying
+ mdl_user                  | institution              | character varying |                      255 | NO          | ''::character varying
+ mdl_user                  | department               | character varying |                      255 | NO          | ''::character varying
+ mdl_user                  | address                  | character varying |                      255 | NO          | ''::character varying
+ mdl_user                  | city                     | character varying |                      120 | NO          | ''::character varying
+ mdl_user                  | country                  | character varying |                        2 | NO          | ''::character varying
+ mdl_user                  | lang                     | character varying |                       30 | NO          | 'en'::character varying
+ mdl_user                  | calendartype             | character varying |                       30 | NO          | 'gregorian'::character varying
+ mdl_user                  | theme                    | character varying |                       50 | NO          | ''::character varying
+ mdl_user                  | timezone                 | character varying |                      100 | NO          | '99'::character varying
+ mdl_user                  | firstaccess              | bigint            |                          | NO          | 0
+ mdl_user                  | lastaccess               | bigint            |                          | NO          | 0
+ mdl_user                  | lastlogin                | bigint            |                          | NO          | 0
+ mdl_user                  | currentlogin             | bigint            |                          | NO          | 0
+ mdl_user                  | lastip                   | character varying |                       45 | NO          | ''::character varying
+ mdl_user                  | secret                   | character varying |                       15 | NO          | ''::character varying
+ mdl_user                  | picture                  | bigint            |                          | NO          | 0
+ mdl_user                  | description              | text              |                          | YES         | 
+ mdl_user                  | descriptionformat        | smallint          |                          | NO          | 1
+ mdl_user                  | mailformat               | smallint          |                          | NO          | 1
+ mdl_user                  | maildigest               | smallint          |                          | NO          | 0
+ mdl_user                  | maildisplay              | smallint          |                          | NO          | 2
+ mdl_user                  | autosubscribe            | smallint          |                          | NO          | 1
+ mdl_user                  | trackforums              | smallint          |                          | NO          | 0
+ mdl_user                  | timecreated              | bigint            |                          | NO          | 0
+ mdl_user                  | timemodified             | bigint            |                          | NO          | 0
+ mdl_user                  | trustbitmask             | bigint            |                          | NO          | 0
+ mdl_user                  | imagealt                 | character varying |                      255 | YES         | 
+ mdl_user                  | lastnamephonetic         | character varying |                      255 | YES         | 
+ mdl_user                  | firstnamephonetic        | character varying |                      255 | YES         | 
+ mdl_user                  | middlename               | character varying |                      255 | YES         | 
+ mdl_user                  | alternatename            | character varying |                      255 | YES         | 
+(178 rows)
+

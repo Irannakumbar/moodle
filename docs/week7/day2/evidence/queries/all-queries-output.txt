@@ -1,0 +1,15 @@
+ userid |  student_name   |   username   |        email        | course_id |               course_name               | course_shortname | completion_unix_timestamp | completion_timestamp | completion_status 
+--------+-----------------+--------------+---------------------+-----------+-----------------------------------------+------------------+---------------------------+----------------------+-------------------
+      3 | Cynaris Teacher | w7d1_teacher | teacher@example.com |         2 | Cynaris Full Stack Development Training | CYNARIS-W7D1     |                           |                      | Not Started
+(1 row)
+
+ course_id |               course_name               | course_shortname | average_final_grade | graded_users_count 
+-----------+-----------------------------------------+------------------+---------------------+--------------------
+         2 | Cynaris Full Stack Development Training | CYNARIS-W7D1     |                     |                  0
+(1 row)
+
+ user_id | username | full_name  | login_unix_timestamp |      login_timestamp      |   ip_address    | origin |         eventname         
+---------+----------+------------+----------------------+---------------------------+-----------------+--------+---------------------------
+       2 | admin    | Admin User |           1797264991 | 2026-12-14 21:46:31+05:30 | 0:0:0:0:0:0:0:1 | web    | \core\event\user_loggedin
+(1 row)
+
