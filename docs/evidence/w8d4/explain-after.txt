@@ -1,0 +1,63 @@
+﻿OK: CREATE INDEX IF NOT EXISTS idx_cynaris_gg_user_visible ON mdl_gra...
+OK: CREATE INDEX IF NOT EXISTS idx_cynaris_log_action_time ON mdl_log...
+OK: CREATE INDEX IF NOT EXISTS idx_cynaris_enrol_active ON mdl_enrol ...
+OK: CREATE INDEX IF NOT EXISTS idx_cynaris_ue_active ON mdl_user_enro...
+OK: ANALYZE mdl_grade_grades...
+OK: ANALYZE mdl_logstore_standard_log...
+OK: ANALYZE mdl_enrol...
+OK: ANALYZE mdl_user_enrolments...
+
+=== EXPLAIN ANALYZE (AFTER) ===
+
+--- Q1_grades_join ---
+Sort  (cost=19.20..19.20 rows=1 width=1072) (actual time=0.025..0.026 rows=0 loops=1)
+  Sort Key: (COALESCE(gg.timemodified, gg.timecreated, '0'::bigint)), gg.id
+  Sort Method: quicksort  Memory: 25kB
+  ->  Nested Loop  (cost=0.14..19.19 rows=1 width=1072) (actual time=0.017..0.017 rows=0 loops=1)
+        ->  Nested Loop  (cost=0.00..10.64 rows=1 width=564) (actual time=0.017..0.017 rows=0 loops=1)
+              Join Filter: (gi.id = gg.itemid)
+              ->  Seq Scan on mdl_grade_grades gg  (cost=0.00..0.00 rows=1 width=48) (actual time=0.016..0.016 rows=0 loops=1)
+                    Filter: ((finalgrade IS NOT NULL) AND (userid = 2) AND (hidden = 0) AND (excluded = 0))
+              ->  Seq Scan on mdl_grade_items gi  (cost=0.00..10.62 rows=1 width=532) (never executed)
+                    Filter: (hidden = 0)
+        ->  Index Scan using mdl_cour_id_pk on mdl_course c  (cost=0.14..8.16 rows=1 width=532) (never executed)
+              Index Cond: (id = gi.courseid)
+Planning:
+  Buffers: shared hit=316 read=1
+Planning Time: 2.902 ms
+Execution Time: 0.081 ms
+
+--- Q2_logstore_7d_logins ---
+Aggregate  (cost=8.30..8.31 rows=1 width=8) (actual time=0.127..0.127 rows=1 loops=1)
+  Buffers: shared hit=3 read=2
+  ->  Index Only Scan using idx_cynaris_log_action_time on mdl_logstore_standard_log  (cost=0.28..8.30 rows=1 width=0) (actual time=0.111..0.111 rows=0 loops=1)
+        Index Cond: ((action = 'loggedin'::text) AND (timecreated >= 1797515741))
+        Heap Fetches: 0
+        Buffers: shared hit=3 read=2
+Planning:
+  Buffers: shared hit=85 read=1
+Planning Time: 1.335 ms
+Execution Time: 0.183 ms
+
+--- Q3_course_completions_enrolled ---
+Sort  (cost=10.28..10.29 rows=1 width=24) (actual time=0.097..0.098 rows=2 loops=1)
+  Sort Key: e.courseid, ue.userid
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=6
+  ->  Nested Loop Left Join  (cost=0.15..10.27 rows=1 width=24) (actual time=0.081..0.087 rows=2 loops=1)
+        Buffers: shared hit=6
+        ->  Nested Loop  (cost=0.00..2.09 rows=1 width=16) (actual time=0.066..0.069 rows=2 loops=1)
+              Join Filter: (e.id = ue.enrolid)
+              Buffers: shared hit=2
+              ->  Seq Scan on mdl_enrol e  (cost=0.00..1.04 rows=1 width=16) (actual time=0.047..0.048 rows=1 loops=1)
+                    Filter: (status = 0)
+                    Rows Removed by Filter: 2
+                    Buffers: shared hit=1
+              ->  Seq Scan on mdl_user_enrolments ue  (cost=0.00..1.02 rows=2 width=16) (actual time=0.010..0.011 rows=2 loops=1)
+        ->  Index Scan using mdl_courcomp_usecou_uix on mdl_course_completions cc  (cost=0.15..8.17 rows=1 width=24) (actual time=0.007..0.007 rows=0 loops=2)
+              Index Cond: ((userid = ue.userid) AND (course = e.courseid))
+              Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=184 read=3
+Planning Time: 2.533 ms
+Execution Time: 0.152 ms
