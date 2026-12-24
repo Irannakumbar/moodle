@@ -1,0 +1,41 @@
+# Render Blueprint for Cynaris Moodle 5.2+ Fork
+# Connect your GitHub fork and fill secret environment variables in Render Dashboard.
+services:
+  - type: web
+    name: cynaris-moodle-lms
+    env: docker
+    dockerfilePath: ./docs/week8/day5/Dockerfile
+    plan: starter
+    healthCheckPath: /login/index.php
+    disk:
+      name: moodledata
+      mountPath: /var/moodledata
+      sizeGB: 10
+    envVars:
+      - key: MOODLE_DB_TYPE
+        value: pgsql
+      - key: MOODLE_DB_HOST
+        fromDatabase:
+          name: cynaris-moodle-db
+          property: host
+      - key: MOODLE_DB_NAME
+        fromDatabase:
+          name: cynaris-moodle-db
+          property: database
+      - key: MOODLE_DB_USER
+        fromDatabase:
+          name: cynaris-moodle-db
+          property: user
+      - key: MOODLE_DB_PASS
+        fromDatabase:
+          name: cynaris-moodle-db
+          property: password
+      - key: MOODLE_WWWROOT
+        sync: false
+      - key: MOODLE_DATAROOT
+        value: /var/moodledata
+
+databases:
+  - name: cynaris-moodle-db
+    postgresMajorVersion: 16
+    plan: starter
