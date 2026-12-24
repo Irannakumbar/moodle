@@ -1,0 +1,49 @@
+﻿
+Deprecated: The backtick (`) operator is deprecated, use shell_exec() instead in D:\moodle-development\moodle\public\lib\moodlelib.php on line 9250
+php.exe : PHP Deprecated:  The backtick (`) operator is deprecated, use shell_exec() instead in 
+D:\moodle-development\moodle\public\lib\moodlelib.php on line 9250
+At line:1 char:417
++ ... s.php 2>&1; & "C:\php\php.exe" -d error_reporting=24575 vendor\bin\ph ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PHP Deprecated:...hp on line 9250:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+PHP Deprecated:  Case statements followed by a semicolon (;) are deprecated, use a colon (:) instead in 
+D:\moodle-development\moodle\public\mod\workshop\lib.php on line 2305
+
+Deprecated: Case statements followed by a semicolon (;) are deprecated, use a colon (:) instead in D:\moodle-development\moodle\public\mod\workshop\lib.php on line 2305
+PHP Deprecated:  Non-canonical cast (integer) is deprecated, use the (int) cast instead in 
+D:\moodle-development\moodle\public\group\lib.php on line 968
+
+Deprecated: Non-canonical cast (integer) is deprecated, use the (int) cast instead in D:\moodle-development\moodle\public\group\lib.php on line 968
+Moodle 5.2.6+ (Build: 20261215)
+Php: 8.5.12, pgsql: 16.15, OS: Windows NT 10.0 AMD64
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.12
+Configuration: D:\moodle-development\moodle\phpunit.xml
+
+...D...D                                                            8 / 8 (100%)
+
+Time: 00:09.057, Memory: 80.00 MB
+
+2 tests triggered 2 PHP deprecations:
+
+1) D:\moodle-development\moodle\public\lib\classes\plugininfo\base.php:446
+Non-canonical cast (double) is deprecated, use the (float) cast instead
+
+Triggered by:
+
+* block_cynaris_stats\block_cynaris_stats_test::test_student_cannot_view_admin_statistics (2 times)
+  D:\moodle-development\moodle\public\blocks\cynaris_stats\tests\block_cynaris_stats_test.php:108
+
+2) D:\moodle-development\moodle\public\lib\classes\plugin_manager.php:729
+Using null as an array offset is deprecated, use an empty string instead
+
+Triggered by:
+
+* block_cynaris_stats\block_cynaris_stats_test::test_course_scope_teacher_vs_student_permissions (48 times)
+  D:\moodle-development\moodle\public\blocks\cynaris_stats\tests\block_cynaris_stats_test.php:228
+
+OK, but there were issues!
+Tests: 8, Assertions: 62, Deprecations: 2.

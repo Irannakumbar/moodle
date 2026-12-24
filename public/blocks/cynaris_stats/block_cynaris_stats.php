@@ -1,0 +1,94 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Cynaris Learning Stats block main class.
+ *
+ * @package    block_cynaris_stats
+ * @copyright  2026 Iranna Kumbar (Cynaris Solutions Internship)
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+use block_cynaris_stats\stats_helper;
+
+/**
+ * Block plugin displaying permission-scoped Moodle learning statistics.
+ */
+class block_cynaris_stats extends block_base {
+    /**
+     * Initialize the block title.
+     */
+    public function init(): void {
+        $this->title = get_string('pluginname', 'block_cynaris_stats');
+    }
+
+    /**
+     * Allow the block on Dashboard, Site Home, and course pages.
+     *
+     * @return array
+     */
+    public function applicable_formats(): array {
+        return [
+            'all' => true,
+            'mod' => false,
+            'tag' => false,
+        ];
+    }
+
+    /**
+     * No global site configuration form is required for this block.
+     *
+     * @return bool
+     */
+    public function has_config(): bool {
+        return false;
+    }
+
+    /**
+     * Prevent adding duplicate instances of this statistics block in the same context.
+     *
+     * @return bool
+     */
+    public function instance_allow_multiple(): bool {
+        return false;
+    }
+
+    /**
+     * Build and cache the block content for the current user and context.
+     *
+     * @return \stdClass
+     */
+    public function get_content(): \stdClass {
+        global $OUTPUT;
+
+        if ($this->content !== null) {
+            return $this->content;
+        }
+
+        $this->content = new \stdClass();
+        $this->content->text = '';
+        $this->content->footer = '';
+
+        if (empty($this->instance)) {
+            return $this->content;
+        }
+
+        $data = stats_helper::get_dashboard_data($this->page->context, $this->page->course);
+        $this->content->text = $OUTPUT->render_from_template('block_cynaris_stats/stats_dashboard', $data);
+
+        return $this->content;
+    }
+}
